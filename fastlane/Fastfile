@@ -73,9 +73,9 @@ platform :ios do
     unless profile_has_push.call
       # No push in the profile: sign without the push entitlement so the
       # build still goes through (the app just won't get notifications).
-      pbx = ["../ios/Runner.xcodeproj/project.pbxproj", "ios/Runner.xcodeproj/project.pbxproj"].find { |f| File.exist?(f) }
+      pbx = ["../swift/GHShopper.xcodeproj/project.pbxproj", "swift/GHShopper.xcodeproj/project.pbxproj"].find { |f| File.exist?(f) }
       if pbx
-        File.write(pbx, File.read(pbx).gsub(/ ?CODE_SIGN_ENTITLEMENTS = Runner\/Runner\.entitlements;/, ""))
+        File.write(pbx, File.read(pbx).gsub(/ ?CODE_SIGN_ENTITLEMENTS = [^;]*;/, ""))
         UI.important("Profile has no push: building without the push entitlement")
       end
     end
@@ -83,8 +83,8 @@ platform :ios do
 
     update_code_signing_settings(
       use_automatic_signing: false,
-      path: "ios/Runner.xcodeproj",
-      targets: ["Runner"],
+      path: "swift/GHShopper.xcodeproj",
+      targets: ["GHShopper"],
       team_id: team_id,
       bundle_identifier: bundle_id,
       code_sign_identity: "Apple Distribution",
@@ -92,8 +92,8 @@ platform :ios do
     )
 
     build_app(
-      workspace: "ios/Runner.xcworkspace",
-      scheme: "Runner",
+      project: "swift/GHShopper.xcodeproj",
+      scheme: "GHShopper",
       configuration: "Release",
       export_method: "app-store",
       export_team_id: team_id,
