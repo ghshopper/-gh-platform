@@ -13,13 +13,6 @@ struct PendingView: View {
     }
 }
 
-struct DriverHomeView: View {
-    let name: String
-    @EnvironmentObject var api: Api
-    var body: some View {
-        NavigationStack { PendingView(title: "مرحبا \(name)").toolbar { Button("خروج") { api.logout() } } }
-    }
-}
 
 
 struct StoryProduct: Hashable {
