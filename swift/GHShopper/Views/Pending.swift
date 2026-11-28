@@ -13,8 +13,6 @@ struct PendingView: View {
     }
 }
 
-struct DriversView: View { var body: some View { PendingView(title: "المناديب") } }
-struct DriverDetailView: View { let driverId: String; var body: some View { PendingView(title: "المندوب") } }
 struct GulfShippingView: View { var body: some View { PendingView(title: "شحن الخليج") } }
 struct SummaryView: View { var body: some View { PendingView(title: "الأرباح") } }
 struct SettingsView: View {
