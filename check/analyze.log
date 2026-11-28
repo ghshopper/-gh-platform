@@ -83,4 +83,4 @@ warning • The member 'loadSnapshot' can only be used within 'package:gh_shoppe
    info • 'GlobalMaterialLocalizations' is deprecated and shouldn't be used. Use GlobalMaterialLocalizations from package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • test_shots/screens_test.dart:379:13 • deprecated_member_use
 warning • The member 'loadSnapshot' can only be used within 'package:gh_shopper/data/store.dart' or a test • test_shots/screens_test.dart:391:13 • invalid_use_of_visible_for_testing_member
 
-82 issues found. (ran in 8.3s)
+82 issues found. (ran in 11.7s)
