@@ -1,0 +1,2 @@
+** BUILD FAILED **
+/Users/runner/work/-gh-platform/-gh-platform/swift/GHShopper/Views/SummaryView.swift:173:48: error: 'async' call in an autoclosure that does not support concurrency
