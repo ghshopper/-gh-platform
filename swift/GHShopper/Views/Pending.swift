@@ -20,11 +20,6 @@ struct DriverHomeView: View {
         NavigationStack { PendingView(title: "مرحبا \(name)").toolbar { Button("خروج") { api.logout() } } }
     }
 }
-struct ScannerView: View {
-    let onFound: (Order) -> Void
-    @Environment(\.dismiss) private var dismiss
-    var body: some View { NavigationStack { PendingView(title: "مسح البوليصة").toolbar { Button("إغلاق") { dismiss() } } } }
-}
 
 enum InvoicePDF {
     static func make(_ o: Order, customer: Customer?, settings: BusinessSettings) throws -> URL { throw ApiError(message: "الفاتورة قيد النقل") }

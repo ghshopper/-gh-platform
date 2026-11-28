@@ -8,6 +8,7 @@ struct TodayView: View {
     @State private var newOrder = false
     @State private var scanning = false
     @State private var buying: OrderItem?
+    @State private var story = false
 
     private var greeting: String {
         let h = Calendar.current.component(.hour, from: Date())
@@ -19,6 +20,16 @@ struct TodayView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 header
+                Button { open(.search(today: false)) } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "magnifyingglass").foregroundStyle(GH.secondary)
+                        Text("ابحث في الطلبات والعملاء والمنتجات").foregroundStyle(GH.tertiary).lineLimit(1)
+                        Spacer()
+                    }
+                    .padding(.horizontal, 12).frame(height: 42)
+                    .background(GH.card, in: RoundedRectangle(cornerRadius: 12))
+                    .shadow(color: .black.opacity(0.05), radius: 8, y: 3)
+                }.buttonStyle(.plain)
                 quickActions
                 if !store.ready {
                     ProgressView().frame(maxWidth: .infinity).padding(40)
@@ -45,6 +56,7 @@ struct TodayView: View {
         .sheet(isPresented: $newOrder) { OrderFormView { id in open(.order(id)) } }
         .sheet(isPresented: $scanning) { ScannerView { o in open(.order(o.id)) } }
         .sheet(item: $buying) { PurchaseFormView(item: $0) }
+        .sheet(isPresented: $story) { StoryPickView() }
     }
 
     private var header: some View {
@@ -61,7 +73,7 @@ struct TodayView: View {
     private var quickActions: some View {
         let actions: [(String, Color, String, () -> Void)] = [
             ("plus", GH.burgundy, "طلب جديد", { newOrder = true }),
-            ("camera", GH.pink, "ستوري", { open(.page(.products)) }),
+            ("camera", GH.pink, "ستوري", { story = true }),
             ("bag", GH.gold, "المنتجات", { open(.page(.products)) }),
             ("sparkles", GH.blue, "طلبات القطع", { open(.page(.requests)) }),
             ("chart.pie", GH.green, "الأرباح", { open(.page(.summary)) }),
@@ -86,7 +98,7 @@ struct TodayView: View {
         return VStack(spacing: 10) {
             Card {
                 HStack(spacing: 0) {
-                    stripCell("doc.text.fill", GH.blue, "طلبات اليوم", "\(d.todayOrders.count)")
+                    Button { open(.search(today: true)) } label: { stripCell("doc.text.fill", GH.blue, "طلبات اليوم", "\(d.todayOrders.count)") }.buttonStyle(.plain)
                     Divider().frame(height: 44)
                     stripCell("bag.fill", GH.burgundy, "مبيعات اليوم", Fmt.plainOmr(d.todaySales))
                     Divider().frame(height: 44)

@@ -8,6 +8,7 @@ enum Route: Hashable {
     case driver(String)
     case request(String)
     case invoice(String)
+    case search(today: Bool)
     case page(AppSection)
 }
 
@@ -141,6 +142,7 @@ struct RouteView: View {
         case .driver(let id): DriverDetailView(driverId: id)
         case .request(let id): RequestDetailView(requestId: id)
         case .invoice(let id): PurchaseInvoiceView(invoiceId: id)
+        case .search(let today): SearchView(todayOnly: today)
         case .page(let s): SectionScreen(section: s)
         }
     }
