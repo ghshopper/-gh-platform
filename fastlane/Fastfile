@@ -91,6 +91,20 @@ platform :ios do
       profile_name: profile_name
     )
 
+    # Build number: one more than the highest build already on App Store
+    # Connect (any version), so it keeps counting from the Flutter builds.
+    begin
+      app = Spaceship::ConnectAPI::App.find(bundle_id)
+      builds = app ? Spaceship::ConnectAPI::Build.all(app_id: app.id, sort: "-uploadedDate", limit: 200) : []
+      highest = builds.map { |b| b.version.to_s.to_i }.max || 0
+      next_build = [highest + 1, ENV.fetch("GITHUB_RUN_NUMBER", "1").to_i].max
+      pbx = ["../swift/GHShopper.xcodeproj/project.pbxproj", "swift/GHShopper.xcodeproj/project.pbxproj"].find { |f| File.exist?(f) }
+      File.write(pbx, File.read(pbx).gsub(/CURRENT_PROJECT_VERSION = [^;]*;/, "CURRENT_PROJECT_VERSION = #{next_build};")) if pbx
+      UI.message("Build number #{next_build} (highest on App Store Connect: #{highest})")
+    rescue => e
+      UI.important("Could not read the last build number: #{e.message}")
+    end
+
     build_app(
       project: "swift/GHShopper.xcodeproj",
       scheme: "GHShopper",
