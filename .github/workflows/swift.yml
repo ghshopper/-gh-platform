@@ -1,0 +1,50 @@
+name: Swift app build check
+
+on:
+  push:
+    branches-ignore: [main, ci-logs, certificates]
+    paths: ['swift/**', '.github/workflows/swift.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: swift-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write   # publishes the build log to the ci-logs branch
+
+jobs:
+  build:
+    name: Compile (iPhone + iPad simulator, no signing)
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Generate the Xcode project
+        working-directory: swift
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build
+        working-directory: swift
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild -project GHShopper.xcodeproj -scheme GHShopper -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build 2>&1 | tee ../swift-build.log
+      - name: Publish the log to the ci-logs branch
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /tmp/logs
+          grep -E "error:|warning: .*(deprecated|will never)|BUILD (SUCCEEDED|FAILED)" swift-build.log | sort -u | head -300 > /tmp/logs/errors.txt || true
+          tail -n 200 swift-build.log > /tmp/logs/tail.log 2>/dev/null || true
+          echo "${{ job.status }} ${{ github.sha }}" > /tmp/logs/status.txt
+          git config user.name "ci" && git config user.email "ci@users.noreply.github.com"
+          git stash -u -q 2>/dev/null || true
+          git fetch origin ci-logs 2>/dev/null && git checkout -B ci-logs origin/ci-logs || git checkout --orphan ci-logs
+          rm -rf swift-build && mkdir -p swift-build && cp /tmp/logs/* swift-build/
+          git add swift-build && git commit -qm "swift build ${{ github.run_number }}" && git push -q origin ci-logs || true
