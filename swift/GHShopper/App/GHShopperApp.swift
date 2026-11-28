@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct GHShopperApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var api = Api.shared
     @StateObject private var store = Store.shared
 

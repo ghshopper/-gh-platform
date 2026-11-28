@@ -13,15 +13,6 @@ struct PendingView: View {
     }
 }
 
-struct GulfShippingView: View { var body: some View { PendingView(title: "شحن الخليج") } }
-struct SummaryView: View { var body: some View { PendingView(title: "الأرباح") } }
-struct SettingsView: View {
-    @EnvironmentObject var api: Api
-    var body: some View {
-        List { Button("تسجيل خروج", role: .destructive) { api.logout() } }
-            .navigationTitle("الإعدادات").ghPage()
-    }
-}
 struct DriverHomeView: View {
     let name: String
     @EnvironmentObject var api: Api

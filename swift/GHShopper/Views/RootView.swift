@@ -78,12 +78,23 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
 struct RootView: View {
     @Environment(\.horizontalSizeClass) private var size
     @EnvironmentObject var store: Store
+    @ObservedObject private var push = Push.shared
 
     var body: some View {
         Group {
             if size == .regular { PadRoot() } else { PhoneRoot() }
         }
-        .task { await store.start() }
+        .task {
+            await store.start()
+            await Rates.shared.load()
+        }
+        .task { await Push.shared.start() }
+        .sheet(item: $push.pending) { p in
+            PhoneStack {
+                RouteView(route: p.route)
+                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("إغلاق") { push.pending = nil } } }
+            }
+        }
     }
 }
 
