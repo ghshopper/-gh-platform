@@ -13,9 +13,6 @@ struct PendingView: View {
     }
 }
 
-struct ProductsView: View { var body: some View { PendingView(title: "المنتجات") } }
-struct PurchasesView: View { var body: some View { PendingView(title: "فواتير الشراء") } }
-struct RequestsView: View { var body: some View { PendingView(title: "طلبات القطع") } }
 struct DriversView: View { var body: some View { PendingView(title: "المناديب") } }
 struct DriverDetailView: View { let driverId: String; var body: some View { PendingView(title: "المندوب") } }
 struct GulfShippingView: View { var body: some View { PendingView(title: "شحن الخليج") } }
@@ -46,3 +43,12 @@ enum InvoicePDF {
 enum WaybillPDF {
     static func print(_ o: Order, customer: Customer?, settings: BusinessSettings, driverName: String?) async throws { throw ApiError(message: "البوليصة قيد النقل") }
 }
+
+struct StoryProduct: Hashable {
+    var raw: [String: Any]
+    init(_ p: AdminProduct) { raw = p.raw }
+    static func == (a: StoryProduct, b: StoryProduct) -> Bool { J(a.raw)["id"].int == J(b.raw)["id"].int }
+    func hash(into h: inout Hasher) { h.combine(J(raw)["id"].int) }
+}
+struct StoryPickView: View { var body: some View { NavigationStack { PendingView(title: "ستوري") } } }
+struct StoryComposeView: View { let products: [StoryProduct]; var body: some View { NavigationStack { PendingView(title: "ستوري") } } }

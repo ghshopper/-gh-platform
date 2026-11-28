@@ -6,6 +6,8 @@ enum Route: Hashable {
     case customer(String)
     case trip(String)
     case driver(String)
+    case request(String)
+    case invoice(String)
     case page(AppSection)
 }
 
@@ -67,7 +69,7 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
     ]
 
     /// Areas that show a list with the selected item beside it on iPad.
-    var isMasterDetail: Bool { [.orders, .customers, .trips, .drivers].contains(self) }
+    var isMasterDetail: Bool { [.orders, .customers, .trips, .drivers, .requests, .purchases].contains(self) }
 
     /// Tabs on iPhone (the rest live under "المزيد").
     static let tabs: [AppSection] = [.today, .orders, .customers, .trips]
@@ -126,6 +128,8 @@ struct RouteView: View {
         case .customer(let id): CustomerDetailView(customerId: id)
         case .trip(let id): TripDetailView(tripId: id)
         case .driver(let id): DriverDetailView(driverId: id)
+        case .request(let id): RequestDetailView(requestId: id)
+        case .invoice(let id): PurchaseInvoiceView(invoiceId: id)
         case .page(let s): SectionScreen(section: s)
         }
     }
