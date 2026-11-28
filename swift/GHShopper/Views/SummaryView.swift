@@ -170,7 +170,9 @@ struct SettingsView: View {
                 NavigationLink { CompanySettingsView() } label: { row("building.2.fill", Color(hex: 0xFF5856D6), "بيانات الشركة", "تطلع في الفاتورة") }
                 if AppLock.available {
                     Toggle(isOn: Binding(get: { faceId }, set: { v in
-                        Task { if !v || (await AppLock.unlock()) { faceId = v } }
+                        Task {
+                            if v { let ok = await AppLock.unlock(); if ok { faceId = true } } else { faceId = false }
+                        }
                     })) { row("faceid", GH.burgundy, "قفل بالـ Face ID", nil) }
                 }
                 HStack {
