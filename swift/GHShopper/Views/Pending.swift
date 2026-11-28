@@ -21,12 +21,6 @@ struct DriverHomeView: View {
     }
 }
 
-enum InvoicePDF {
-    static func make(_ o: Order, customer: Customer?, settings: BusinessSettings) throws -> URL { throw ApiError(message: "الفاتورة قيد النقل") }
-}
-enum WaybillPDF {
-    static func print(_ o: Order, customer: Customer?, settings: BusinessSettings, driverName: String?) async throws { throw ApiError(message: "البوليصة قيد النقل") }
-}
 
 struct StoryProduct: Hashable {
     var raw: [String: Any]

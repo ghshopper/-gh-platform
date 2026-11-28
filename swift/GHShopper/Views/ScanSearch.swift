@@ -18,7 +18,7 @@ func orderFromCode(_ code: String, store: Store) -> Order? {
     if let o = store.orders.first(where: { ($0.refNo ?? "").uppercased() == upper || $0.invoiceNo.uppercased() == upper || $0.waybillNo == upper || $0.storeOrderNumber?.uppercased() == upper }) {
         return o
     }
-    let digits = c.matches(of: /\d{3,}/).map { String($0.output) }
+    let digits = c.matches(of: #/\d{3,}/#).map { String($0.output) }
     for d in digits.reversed() {
         if let o = store.orders.first(where: { $0.orderNo == Int(d) || ($0.refNo ?? "").filter(\.isNumber) == d }) { return o }
     }
