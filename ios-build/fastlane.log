@@ -1,400 +1,400 @@
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseInstallations[0m] [1mWrite Auxiliary File[0m Firebase_FirebaseInstallations.DependencyMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m empty-Firebase_FirebaseCoreInternal.plist[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m Firebase_FirebaseCoreInternal.DependencyStaticMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m Firebase_FirebaseCoreInternal.DependencyMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseCore[0m] [1mWrite Auxiliary File[0m empty-Firebase_FirebaseCore.plist[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseCore[0m] [1mWrite Auxiliary File[0m Firebase_FirebaseCore.DependencyStaticMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseCore[0m] [1mWrite Auxiliary File[0m Firebase_FirebaseCore.DependencyMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebaseMessaging[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
-[15:10:46]: ▸ [35m[[36mFirebaseMessaging[0m] [1mWrite Auxiliary File[0m FirebaseMessaging.LinkFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebaseMessaging[0m] [1mWrite Auxiliary File[0m 7187679823f38a2a940e0043cdf9d637-common-args.resp[0m
-[15:10:46]: ▸ [35m[[36mFirebaseMessaging[0m] [1mWrite Auxiliary File[0m FirebaseMessaging.modulemap[0m
-[15:10:46]: ▸ [35m[[36mFirebaseMessaging[0m] [1mWrite Auxiliary File[0m FirebaseMessaging.DependencyStaticMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebaseMessaging[0m] [1mWrite Auxiliary File[0m FirebaseMessaging.DependencyMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebaseMessaging[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.m[0m
-[15:10:46]: ▸ [35m[[36mFirebaseMessaging[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.h[0m
-[15:10:46]: ▸ [35m[[36mFirebaseInstallations[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
-[15:10:46]: ▸ [35m[[36mFirebaseInstallations[0m] [1mWrite Auxiliary File[0m FirebaseInstallations.LinkFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebaseInstallations[0m] [1mWrite Auxiliary File[0m FirebaseInstallations.modulemap[0m
-[15:10:46]: ▸ [35m[[36mFirebaseInstallations[0m] [1mWrite Auxiliary File[0m FirebaseInstallations.DependencyStaticMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebaseInstallations[0m] [1mWrite Auxiliary File[0m FirebaseInstallations.DependencyMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebaseInstallations[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.m[0m
-[15:10:46]: ▸ [35m[[36mFirebaseInstallations[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.h[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mCopy[0m GoogleUtilities-UserDefaults.modulemap -> GoogleUtilities-UserDefaults.modulemap[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mCopy[0m GoogleUtilities-Reachability.modulemap -> GoogleUtilities-Reachability.modulemap[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mCopy[0m GoogleUtilities-Network.modulemap -> GoogleUtilities-Network.modulemap[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mCopy[0m GoogleUtilities-NSData.modulemap -> GoogleUtilities-NSData.modulemap[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mCopy[0m GoogleUtilities-Logger.modulemap -> GoogleUtilities-Logger.modulemap[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mCopy[0m GoogleUtilities-Environment.modulemap -> GoogleUtilities-Environment.modulemap[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mCopy[0m GoogleUtilities-AppDelegateSwizzler.modulemap -> GoogleUtilities-AppDelegateSwizzler.modulemap[0m
-[15:10:46]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCopy[0m GoogleDataTransport.modulemap -> GoogleDataTransport.modulemap[0m
-[15:10:46]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCopy[0m FirebaseMessaging.modulemap -> FirebaseMessaging.modulemap[0m
-[15:10:46]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCopy[0m FirebaseInstallations.modulemap -> FirebaseInstallations.modulemap[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m FirebaseCoreInternal_const_extract_protocols.json[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m FirebaseCoreInternal.SwiftFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m FirebaseCoreInternal.SwiftConstValuesFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m FirebaseCoreInternal.LinkFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m FirebaseCoreInternal-OutputFileMap.json[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m FirebaseCoreInternal.modulemap[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m FirebaseCoreInternal.DependencyStaticMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m FirebaseCoreInternal.DependencyMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.swift[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mCopy[0m FirebaseCoreInternal.modulemap -> FirebaseCoreInternal.modulemap[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCore[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCore[0m] [1mWrite Auxiliary File[0m FirebaseCore.LinkFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCore[0m] [1mWrite Auxiliary File[0m FirebaseCore.modulemap[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCore[0m] [1mWrite Auxiliary File[0m FirebaseCore.DependencyStaticMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCore[0m] [1mWrite Auxiliary File[0m FirebaseCore.DependencyMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCore[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.m[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCore[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.h[0m
-[15:10:46]: ▸ [35m[[36mFirebaseCore[0m] [1mCopy[0m FirebaseCore.modulemap -> FirebaseCore.modulemap[0m
-[15:10:46]: ▸ [35m[[36mFirebase[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
-[15:10:46]: ▸ [35m[[36mFirebase[0m] [1mWrite Auxiliary File[0m Firebase.LinkFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebase[0m] [1mWrite Auxiliary File[0m Firebase.DependencyStaticMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFirebase[0m] [1mWrite Auxiliary File[0m Firebase.DependencyMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFBLPromises[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
-[15:10:46]: ▸ [35m[[36mFBLPromises[0m] [1mWrite Auxiliary File[0m FBLPromises.LinkFileList[0m
-[15:10:46]: ▸ [35m[[36mFBLPromises[0m] [1mWrite Auxiliary File[0m FBLPromises.DependencyStaticMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFBLPromises[0m] [1mWrite Auxiliary File[0m FBLPromises.DependencyMetadataFileList[0m
-[15:10:46]: ▸ [35m[[36mFBLPromises[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.m[0m
-[15:10:46]: ▸ [35m[[36mFBLPromises[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.h[0m
-[15:10:46]: ▸ [35m[[36mnanopb_nanopb[0m] [1mProcessing[0m empty-nanopb_nanopb.plist[0m
-[15:10:46]: ▸ [35m[[36mnanopb_nanopb[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
-[15:10:46]: ▸ [35m[[36mPromises_FBLPromises[0m] [1mProcessing[0m empty-Promises_FBLPromises.plist[0m
-[15:10:46]: ▸ [35m[[36mPromises_FBLPromises[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-UserDefaults[0m] [1mProcessing[0m empty-GoogleUtilities_GoogleUtilities-UserDefaults.plist[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-UserDefaults[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
-[15:10:46]: ▸ [35m[[36mnanopb_nanopb[0m] [1mRegisterExecutionPolicyException[0m nanopb_nanopb.bundle[0m
-[15:10:46]: ▸ [35m[[36mPromises_FBLPromises[0m] [1mRegisterExecutionPolicyException[0m Promises_FBLPromises.bundle[0m
-[15:10:46]: ▸ [35m[[36mnanopb_nanopb[0m] [1mTouching[0m nanopb_nanopb.bundle[0m
-[15:10:46]: ▸ [35m[[36mPromises_FBLPromises[0m] [1mTouching[0m Promises_FBLPromises.bundle[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Reachability[0m] [1mProcessing[0m empty-GoogleUtilities_GoogleUtilities-Reachability.plist[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Reachability[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Network[0m] [1mProcessing[0m empty-GoogleUtilities_GoogleUtilities-Network.plist[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Network[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-UserDefaults[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-UserDefaults.bundle[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-UserDefaults[0m] [1mTouching[0m GoogleUtilities_GoogleUtilities-UserDefaults.bundle[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Reachability[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-Reachability.bundle[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Reachability[0m] [1mTouching[0m GoogleUtilities_GoogleUtilities-Reachability.bundle[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-NSData[0m] [1mProcessing[0m empty-GoogleUtilities_GoogleUtilities-NSData.plist[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-NSData[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Logger[0m] [1mProcessing[0m empty-GoogleUtilities_GoogleUtilities-Logger.plist[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Logger[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Network[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-Network.bundle[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Network[0m] [1mTouching[0m GoogleUtilities_GoogleUtilities-Network.bundle[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-NSData[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-NSData.bundle[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-NSData[0m] [1mTouching[0m GoogleUtilities_GoogleUtilities-NSData.bundle[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Environment[0m] [1mProcessing[0m empty-GoogleUtilities_GoogleUtilities-Environment.plist[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Environment[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Logger[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-Logger.bundle[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Logger[0m] [1mTouching[0m GoogleUtilities_GoogleUtilities-Logger.bundle[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-AppDelegateSwizzler[0m] [1mProcessing[0m empty-GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.plist[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-AppDelegateSwizzler[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Environment[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-Environment.bundle[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-AppDelegateSwizzler[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-AppDelegateSwizzler[0m] [1mTouching[0m GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle[0m
-[15:10:46]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Environment[0m] [1mTouching[0m GoogleUtilities_GoogleUtilities-Environment.bundle[0m
-[15:10:46]: ▸ [35m[[36mGoogleDataTransport_GoogleDataTransport[0m] [1mProcessing[0m empty-GoogleDataTransport_GoogleDataTransport.plist[0m
-[15:10:46]: ▸ [35m[[36mGoogleDataTransport_GoogleDataTransport[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseMessaging[0m] [1mProcessing[0m empty-Firebase_FirebaseMessaging.plist[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseMessaging[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseInstallations[0m] [1mProcessing[0m empty-Firebase_FirebaseInstallations.plist[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseInstallations[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
-[15:10:46]: ▸ [35m[[36mGoogleDataTransport_GoogleDataTransport[0m] [1mRegisterExecutionPolicyException[0m GoogleDataTransport_GoogleDataTransport.bundle[0m
-[15:10:46]: ▸ [35m[[36mGoogleDataTransport_GoogleDataTransport[0m] [1mTouching[0m GoogleDataTransport_GoogleDataTransport.bundle[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseMessaging[0m] [1mRegisterExecutionPolicyException[0m Firebase_FirebaseMessaging.bundle[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseMessaging[0m] [1mTouching[0m Firebase_FirebaseMessaging.bundle[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseCoreInternal[0m] [1mProcessing[0m empty-Firebase_FirebaseCoreInternal.plist[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseCoreInternal[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseInstallations[0m] [1mRegisterExecutionPolicyException[0m Firebase_FirebaseInstallations.bundle[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseCore[0m] [1mProcessing[0m empty-Firebase_FirebaseCore.plist[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseCore[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseInstallations[0m] [1mTouching[0m Firebase_FirebaseInstallations.bundle[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseCoreInternal[0m] [1mRegisterExecutionPolicyException[0m Firebase_FirebaseCoreInternal.bundle[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseCore[0m] [1mRegisterExecutionPolicyException[0m Firebase_FirebaseCore.bundle[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseCoreInternal[0m] [1mTouching[0m Firebase_FirebaseCoreInternal.bundle[0m
-[15:10:46]: ▸ [35m[[36mFirebase_FirebaseCore[0m] [1mTouching[0m Firebase_FirebaseCore.bundle[0m
-[15:10:47]: ▸ [35m[[36mnanopb[0m] [1mCompiling[0m pb_encode.c[0m
-[15:10:47]: ▸ [35m[[36mnanopb[0m] [1mCompiling[0m pb_decode.c[0m
-[15:10:47]: ▸ [35m[[36mnanopb[0m] [1mCompiling[0m pb_common.c[0m
-[15:10:47]: ▸ [35m[[36mnanopb[0m] [1mLinking[0m nanopb.o[0m
-[15:10:47]: ▸ [35m[[36mthird-party-IsAppEncrypted[0m] [1mCompiling[0m IsAppEncrypted.m[0m
-[15:10:48]: ▸ [35m[[36mthird-party-IsAppEncrypted[0m] [1mLinking[0m third-party-IsAppEncrypted.o[0m
-[15:10:48]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
-[15:10:48]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
-[15:10:48]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
-[15:10:48]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
-[15:10:48]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mCompiling[0m GULNSData+zlib.m[0m
-[15:10:48]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
-[15:10:48]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mLinking[0m GoogleUtilities-NSData.o[0m
-[15:10:48]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mCompiling[0m GULUserDefaults.m[0m
-[15:10:48]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mCompiling[0m GULReachabilityChecker.m[0m
-[15:10:49]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mCompiling[0m GULNetworkURLSession.m[0m
-[15:10:49]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mCompiling[0m GULNetworkConstants.m[0m
-[15:10:49]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mCompiling[0m GULMutableDictionary.m[0m
-[15:10:49]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mCompiling[0m GULNetwork.m[0m
-[15:10:49]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mCompiling[0m GULLogger.m[0m
-[15:10:49]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
-[15:10:49]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mCompiling[0m GULKeychainUtils.m[0m
-[15:10:49]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mCompiling[0m GULKeychainStorage.m[0m
-[15:10:49]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mCompiling[0m GULNetworkInfo.m[0m
-[15:10:49]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
-[15:10:51]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m external_privacy_context.nanopb.c[0m
-[15:10:51]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mCompiling[0m GULAppEnvironmentUtil.m[0m
-[15:10:51]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mCompiling[0m GULSceneDelegateSwizzler.m[0m
-[15:10:51]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mCompiling[0m GULAppDelegateSwizzler.m[0m
-[15:10:51]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m external_prequest_context.nanopb.c[0m
-[15:10:51]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m compliance.nanopb.c[0m
-[15:10:51]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m client_metrics.nanopb.c[0m
-[15:10:51]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m cct.nanopb.c[0m
-[15:10:51]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
-[15:10:51]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORUploadBatch.m[0m
-[15:10:51]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORStorageMetadata.m[0m
-[15:10:51]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORStorageEventSelector.m[0m
-[15:10:51]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORProductData.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORMetricsMetadata.m[0m
-[15:10:52]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mCopy[0m arm64-apple-ios.swiftmodule -> FirebaseCoreInternal.swiftmodule[0m
-[15:10:52]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mCopy[0m arm64-apple-ios.swiftdoc -> FirebaseCoreInternal.swiftdoc[0m
-[15:10:52]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mCopy[0m arm64-apple-ios.abi.json -> FirebaseCoreInternal.abi.json[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORMetrics.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORLogSourceMetrics.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCOREvent+GDTMetricsSupport.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCOREvent+GDTCCTSupport.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCOREndpoints.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORConsoleLogger.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORClock.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORAssert.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORUploadCoordinator.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORTransport.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORTransformer.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORRegistrar.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORReachability.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORPlatform.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORMetricsController.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORMetrics+GDTCCTSupport.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORLifecycle.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORFlatFileStorage.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORFlatFileStorage+Promises.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCOREvent.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORDirectorySizeTracker.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCCTUploader.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCCTUploadOperation.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCCTURLSessionDataResponse.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCCTNanopbHelpers.m[0m
-[15:10:52]: ▸ [35m[[36mFirebase[0m] [1mCompiling[0m dummy.m[0m
-[15:10:52]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCCTCompressionHelper.m[0m
-[15:10:52]: ▸ [35m[[36mFirebase[0m] [1mLinking[0m Firebase.o[0m
-[15:10:53]: ▸ [35m[[36mthird-party-IsAppEncrypted[0m] [1mRegisterExecutionPolicyException[0m third-party-IsAppEncrypted.o[0m
-[15:10:53]: ▸ [35m[[36mnanopb[0m] [1mRegisterExecutionPolicyException[0m nanopb.o[0m
-[15:10:53]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mLinking[0m GoogleUtilities-Environment.o[0m
-[15:10:53]: ▸ [35m[[36mGHShopper[0m] [1mGenerate Asset Symbols[0m Assets.xcassets[0m
-[15:11:04]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-NSData.o[0m
-[15:11:04]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-Environment.o[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromiseError.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Wrap.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Validate.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Timeout.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Then.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Testing.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Retry.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Reduce.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Recover.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Race.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Do.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Delay.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Catch.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Await.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Async.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Any.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+Always.m[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mCompiling[0m FBLPromise+All.m[0m
-[15:11:04]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mLinking[0m GoogleUtilities-Logger.o[0m
-[15:11:04]: ▸ [35m[[36mFBLPromises[0m] [1mLinking[0m FBLPromises.o[0m
-[15:11:04]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-Logger.o[0m
-[15:11:04]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mLinking[0m GoogleUtilities-UserDefaults.o[0m
-[15:11:04]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mLinking[0m GoogleUtilities-Reachability.o[0m
-[15:11:04]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-UserDefaults.o[0m
-[15:11:04]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-Reachability.o[0m
-[15:11:04]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mLinking[0m GoogleUtilities-Network.o[0m
-[15:11:04]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m me.nanopb.c[0m
-[15:11:45]: ▸ [35m::warning file=/Users/runner/work/-gh-platform/-gh-platform/swift/GHShopper/Data/Push.swift,line=116,col=48::capture of 'info' with non-Sendable type '[AnyHashable : Any]' in a '@Sendable' closure; this is an error in the Swift 6 language mode[0m
-[15:11:45]: ▸ [35m        await MainActor.run { Push.shared.open(info) }[0m
-[15:11:45]: ▸ [35m                                               ^[0m
-[15:11:45]: ▸ [35m::warning file=/Users/runner/work/-gh-platform/-gh-platform/swift/GHShopper/Data/Store.swift,line=212,col=50::expression implicitly coerced from 'Any?' to 'Any'[0m
-[15:11:45]: ▸ [35m            "currency": cost == nil ? NSNull() : (currency ?? NSNull()), "rate": cost == nil ? NSNull() : (rate ?? NSNull()),[0m
-[15:11:45]: ▸ [35m                                                 ^~~~~~~~~~~~~~~~~~~~~~[0m
-[15:11:45]: ▸ [35m::warning file=/Users/runner/work/-gh-platform/-gh-platform/swift/GHShopper/Data/Store.swift,line=212,col=107::expression implicitly coerced from 'Any?' to 'Any'[0m
-[15:11:45]: ▸ [35m            "currency": cost == nil ? NSNull() : (currency ?? NSNull()), "rate": cost == nil ? NSNull() : (rate ?? NSNull()),[0m
-[15:11:45]: ▸ [35m                                                                                                          ^~~~~~~~~~~~~~~~~~[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m NSError+FIRMessaging.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m NSDictionary+FIRMessaging.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingTopicOperation.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingTokenStore.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingTokenInfo.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingUtilities.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingTokenOperation.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingTokenManager.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingTokenFetchOperation.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingTokenDeleteOperation.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingSyncMessageManager.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingRmqManager.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingPubSub.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingPersistentSyncMessage.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingPendingTopicsList.m[0m
-[15:11:45]: ▸ [35m[36;1mnote: [0mEmplaced /Users/runner/Library/Developer/Xcode/DerivedData/GHShopper-fipgdscpkoxqcifywcmlrgdntcbt/Build/Intermediates.noindex/ArchiveIntermediates/GHShopper/InstallationBuildProductsLocation/Applications/GHShopper.app/Assets.car (in target 'GHShopper' from project 'GHShopper')[0m
-[15:11:45]: ▸ [35m[36;1mnote: [0mEmplaced /Users/runner/Library/Developer/Xcode/DerivedData/GHShopper-fipgdscpkoxqcifywcmlrgdntcbt/Build/Intermediates.noindex/ArchiveIntermediates/GHShopper/InstallationBuildProductsLocation/Applications/GHShopper.app/AppIcon60x60@2x.png (in target 'GHShopper' from project 'GHShopper')[0m
-[15:11:45]: ▸ [35m[36;1mnote: [0mEmplaced /Users/runner/Library/Developer/Xcode/DerivedData/GHShopper-fipgdscpkoxqcifywcmlrgdntcbt/Build/Intermediates.noindex/ArchiveIntermediates/GHShopper/InstallationBuildProductsLocation/Applications/GHShopper.app/AppIcon76x76@2x~ipad.png (in target 'GHShopper' from project 'GHShopper')[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingLogger.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingKeychain.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingExtensionHelper.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingRemoteNotificationsProxy.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingContextManagerService.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingConstants.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingCheckinStore.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingCheckinService.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingCheckinPreferences.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingBackupExcludedPlist.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingAuthService.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingAuthKeychain.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingAPNSInfo.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessagingAnalytics.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessaging+ExtensionHelper.m[0m
-[15:11:45]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-Network.o[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCompiling[0m FIRMessaging.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mLinking[0m FirebaseCoreInternal.o[0m
-[15:11:45]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mLinking[0m GoogleUtilities-AppDelegateSwizzler.o[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsStoredItem.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsStoredAuthToken.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsLogger.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsStore.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsSingleOperationPromiseCache.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsItem.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsItem+RegisterInstallationAPI.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsIIDTokenStore.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsIDController.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsHTTPError.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsIIDStore.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsErrorUtil.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsBackoffController.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsAuthTokenResult.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallationsAPIService.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRInstallations.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCompiling[0m FIRCurrentDateProvider.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mExtract App Intents Metadata[0m
-[15:11:45]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-AppDelegateSwizzler.o[0m
-[15:11:45]: ▸ [35m[[36mFirebase[0m] [1mRegisterExecutionPolicyException[0m Firebase.o[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mRegisterExecutionPolicyException[0m FirebaseCoreInternal.o[0m
-[15:11:45]: ▸ [35m[[36mFBLPromises[0m] [1mRegisterExecutionPolicyException[0m FBLPromises.o[0m
-[15:11:45]: ▸ [35m[[36mGoogleDataTransport[0m] [1mLinking[0m GoogleDataTransport.o[0m
-[15:11:45]: ▸ [35m[[36mGoogleDataTransport[0m] [1mRegisterExecutionPolicyException[0m GoogleDataTransport.o[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRVersion.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRTimestamp.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIROptions.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRConfiguration.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRComponentType.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRComponentContainer.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRComponent.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRAnalyticsConfiguration.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRHeartbeatLogger.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRLogger.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRFirebaseUserAgent.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRBundleUtil.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCore[0m] [1mCompiling[0m FIRApp.m[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCore[0m] [1mLinking[0m FirebaseCore.o[0m
-[15:11:45]: ▸ [35m[[36mFirebaseCore[0m] [1mRegisterExecutionPolicyException[0m FirebaseCore.o[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mLinking[0m FirebaseInstallations.o[0m
-[15:11:45]: ▸ [35m[[36mFirebaseInstallations[0m] [1mRegisterExecutionPolicyException[0m FirebaseInstallations.o[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mLinking[0m FirebaseMessaging.o[0m
-[15:11:45]: ▸ [35m[[36mFirebaseMessaging[0m] [1mRegisterExecutionPolicyException[0m FirebaseMessaging.o[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopying[0m IBMPlexSansArabic-SemiBold.ttf[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopying[0m IBMPlexSansArabic-Regular.ttf[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopying[0m IBMPlexSansArabic-Medium.ttf[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopying[0m IBMPlexSansArabic-Bold.ttf[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopying[0m CormorantGaramond.ttf[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopying[0m GoogleService-Info.plist[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m nanopb_nanopb.bundle -> nanopb_nanopb.bundle[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m Promises_FBLPromises.bundle -> Promises_FBLPromises.bundle[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m GoogleUtilities_GoogleUtilities-UserDefaults.bundle -> GoogleUtilities_GoogleUtilities-UserDefaults.bundle[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m GoogleUtilities_GoogleUtilities-Reachability.bundle -> GoogleUtilities_GoogleUtilities-Reachability.bundle[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m GoogleUtilities_GoogleUtilities-Network.bundle -> GoogleUtilities_GoogleUtilities-Network.bundle[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m GoogleUtilities_GoogleUtilities-NSData.bundle -> GoogleUtilities_GoogleUtilities-NSData.bundle[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m GoogleUtilities_GoogleUtilities-Logger.bundle -> GoogleUtilities_GoogleUtilities-Logger.bundle[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m GoogleUtilities_GoogleUtilities-Environment.bundle -> GoogleUtilities_GoogleUtilities-Environment.bundle[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle -> GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m GoogleDataTransport_GoogleDataTransport.bundle -> GoogleDataTransport_GoogleDataTransport.bundle[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m Firebase_FirebaseMessaging.bundle -> Firebase_FirebaseMessaging.bundle[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m Firebase_FirebaseInstallations.bundle -> Firebase_FirebaseInstallations.bundle[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m Firebase_FirebaseCoreInternal.bundle -> Firebase_FirebaseCoreInternal.bundle[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m Firebase_FirebaseCore.bundle -> Firebase_FirebaseCore.bundle[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mProcessing[0m Info.plist[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m arm64-apple-ios.swiftdoc -> GHShopper.swiftdoc[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m arm64-apple-ios.swiftmodule -> GHShopper.swiftmodule[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mCopy[0m arm64-apple-ios.abi.json -> GHShopper.abi.json[0m
-[15:11:45]: ▸ [35m[[36mGHShopper[0m] [1mLinking[0m GHShopper[0m
-[15:11:46]: ▸ [35m[[36mGHShopper[0m] [1mExtract App Intents Metadata[0m
-[15:11:46]: ▸ [35m[[36mGHShopper[0m] [1mGenerating[0m GHShopper.app.dSYM[0m
-[15:11:47]: ▸ [35m[1mSigning[0m GHShopper.app (in target 'GHShopper' from project 'GHShopper')[0m
-[15:11:47]: ▸ [35m[[36mGHShopper[0m] [1mRegisterExecutionPolicyException[0m GHShopper.app[0m
-[15:11:47]: ▸ [35m[[36mGHShopper[0m] [1mValidate[0m GHShopper.app[0m
-[15:11:47]: ▸ [35m[[36mGHShopper[0m] [1mTouching[0m GHShopper.app[0m
-[15:11:47]: ▸ [35m[32;1mArchive Succeeded[0m
-[15:11:47]: [33mGenerated plist file with the following values:[0m
-[15:11:47]: ▸ [35m-----------------------------------------[0m
-[15:11:47]: ▸ [35m{[0m
-[15:11:47]: ▸ [35m  "provisioningProfiles": {[0m
-[15:11:47]: ▸ [35m    "app.ghshopper.com": "match AppStore app.ghshopper.com"[0m
-[15:11:47]: ▸ [35m  },[0m
-[15:11:47]: ▸ [35m  "method": "app-store",[0m
-[15:11:47]: ▸ [35m  "signingStyle": "manual",[0m
-[15:11:47]: ▸ [35m  "teamID": "4AS6WC855S"[0m
-[15:11:47]: ▸ [35m}[0m
-[15:11:47]: ▸ [35m-----------------------------------------[0m
-[15:11:47]: [36m$ /usr/bin/xcrun /Users/runner/work/-gh-platform/-gh-platform/vendor/bundle/ruby/3.3.0/gems/fastlane-2.242.0/gym/lib/assets/wrap_xcodebuild/xcbuild-safe.sh -exportArchive -exportOptionsPlist /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gym_config20261128-10663-2jx9t8.plist -archivePath /Users/runner/Library/Developer/Xcode/Archives/2026-11-28/GHShopper\ 2026-11-28\ 15.10.35.xcarchive -exportPath /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gym_output20261128-10663-eqwusz [0m
-[15:11:49]: Compressing 1 dSYM(s)
-[15:11:49]: [36m$ cd /Users/runner/Library/Developer/Xcode/Archives/2026-11-28/GHShopper\ 2026-11-28\ 15.10.35.xcarchive/dSYMs && zip -r /Users/runner/work/-gh-platform/-gh-platform/build/ipa/GHShopper.app.dSYM.zip *.dSYM[0m
-[15:11:49]: ▸ [35m  adding: GHShopper.app.dSYM/ (stored 0%)[0m
-[15:11:49]: ▸ [35m  adding: GHShopper.app.dSYM/Contents/ (stored 0%)[0m
-[15:11:49]: ▸ [35m  adding: GHShopper.app.dSYM/Contents/Resources/ (stored 0%)[0m
-[15:11:49]: ▸ [35m  adding: GHShopper.app.dSYM/Contents/Resources/Relocations/ (stored 0%)[0m
-[15:11:49]: ▸ [35m  adding: GHShopper.app.dSYM/Contents/Resources/Relocations/aarch64/ (stored 0%)[0m
-[15:11:49]: ▸ [35m  adding: GHShopper.app.dSYM/Contents/Resources/Relocations/aarch64/GHShopper.yml (deflated 89%)[0m
-[15:11:49]: ▸ [35m  adding: GHShopper.app.dSYM/Contents/Resources/DWARF/ (stored 0%)[0m
-[15:11:50]: ▸ [35m  adding: GHShopper.app.dSYM/Contents/Resources/DWARF/GHShopper (deflated 74%)[0m
-[15:11:50]: ▸ [35m  adding: GHShopper.app.dSYM/Contents/Info.plist (deflated 52%)[0m
+[15:45:39]: [32m	 * GHShopper[0m
+[15:45:39]: [32mModified Build Configurations:[0m
+[15:45:39]: [32m	 * Debug[0m
+[15:45:39]: [32m	 * Release[0m
+[15:45:42]: Build number 301 (highest on App Store Connect: 300)
+[15:45:42]: [32m-----------------------[0m
+[15:45:42]: [32m--- Step: build_app ---[0m
+[15:45:42]: [32m-----------------------[0m
+[15:45:42]: [33mResolving Swift Package Manager dependencies...[0m
+[15:45:42]: [36m$ xcodebuild -resolvePackageDependencies -scheme GHShopper -project swift/GHShopper.xcodeproj -configuration Release[0m
+[15:45:46]: ▸ [35mCommand line invocation:[0m
+[15:45:46]: ▸ [35m    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -scheme GHShopper -project swift/GHShopper.xcodeproj -configuration Release[0m
+[15:45:47]: ▸ [35mResolve Package Graph[0m
+[15:46:03]: ▸ [35mResolved source packages:[0m
+[15:46:03]: ▸ [35m  Firebase: https://github.com/firebase/firebase-ios-sdk @ 11.15.0[0m
+[15:46:03]: ▸ [35m  GoogleAdsOnDeviceConversion: https://github.com/googleads/google-ads-on-device-conversion-ios-sdk @ 2.3.0[0m
+[15:46:03]: ▸ [35m  GTMSessionFetcher: https://github.com/google/gtm-session-fetcher.git @ 4.5.0[0m
+[15:46:03]: ▸ [35m  InteropForGoogle: https://github.com/google/interop-ios-for-google-sdks.git @ 101.0.0[0m
+[15:46:03]: ▸ [35m  GoogleAppMeasurement: https://github.com/google/GoogleAppMeasurement.git @ 11.15.0[0m
+[15:46:03]: ▸ [35m  GoogleDataTransport: https://github.com/google/GoogleDataTransport.git @ 10.1.1[0m
+[15:46:03]: ▸ [35m  Promises: https://github.com/google/promises.git @ 2.4.1[0m
+[15:46:03]: ▸ [35m  abseil: https://github.com/google/abseil-cpp-binary.git @ 1.2024072200.0[0m
+[15:46:03]: ▸ [35m  nanopb: https://github.com/firebase/nanopb.git @ 2.30910.1[0m
+[15:46:03]: ▸ [35m  leveldb: https://github.com/firebase/leveldb.git @ 1.22.5[0m
+[15:46:03]: ▸ [35m  GoogleUtilities: https://github.com/google/GoogleUtilities.git @ 8.1.5[0m
+[15:46:03]: ▸ [35m  AppCheck: https://github.com/google/app-check.git @ 11.3.2[0m
+[15:46:03]: ▸ [35m  gRPC: https://github.com/google/grpc-binary.git @ 1.69.1[0m
+[15:46:03]: ▸ [35m  SwiftProtobuf: https://github.com/apple/swift-protobuf.git @ 1.41.0[0m
+[15:46:03]: ▸ [35m2026-11-28 15:46:03.809 xcodebuild[6801:24313] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.[0m
+[15:46:03]: ▸ [35mresolved source packages: Firebase, GoogleAdsOnDeviceConversion, GTMSessionFetcher, InteropForGoogle, GoogleAppMeasurement, GoogleDataTransport, Promises, abseil, nanopb, leveldb, GoogleUtilities, AppCheck, gRPC, SwiftProtobuf[0m
+[15:46:04]: [36m$ xcodebuild -showBuildSettings -scheme GHShopper -project swift/GHShopper.xcodeproj -configuration Release 2>&1[0m
+[15:46:07]: [33mCommand timed out after 3 seconds on try 1 of 4, trying again with a 6 second timeout...[0m
+[15:46:13]: [33mCommand timed out after 6 seconds on try 2 of 4, trying again with a 12 second timeout...[0m
+[15:46:25]: [33mCommand timed out after 12 seconds on try 3 of 4, trying again with a 24 second timeout...[0m
+[15:46:36]: Detected provisioning profile mapping: {:"app.ghshopper.com"=>"match AppStore app.ghshopper.com"}
 
-[15:11:50]: [32mSuccessfully exported and compressed dSYM file[0m
-[15:11:50]: [32mSuccessfully exported and signed the ipa file:[0m
-[15:11:50]: /Users/runner/work/-gh-platform/-gh-platform/build/ipa/GHShopper.ipa
-[15:11:50]: [32m----------------------------------[0m
-[15:11:50]: [32m--- Step: upload_to_testflight ---[0m
-[15:11:50]: [32m----------------------------------[0m
-[15:11:50]: Creating authorization token for App Store Connect API
-[15:11:50]: [32mReady to upload new build to TestFlight (App: 6824045606)...[0m
-[15:11:50]: Going to upload updated app to App Store Connect
-[15:11:50]: [32mThis might take a few minutes. Please don't interrupt the script.[0m
-[15:12:59]: [32m--------------------------------------------------------------------[0m
-[15:12:59]: [32mSuccessfully uploaded package to App Store Connect. It might take a few minutes until it's visible online.[0m
-[15:12:59]: [32m--------------------------------------------------------------------[0m
-[15:12:59]: [32mSuccessfully uploaded the new binary to App Store Connect[0m
-[15:12:59]: [33m`skip_waiting_for_build_processing` used and no `changelog` supplied - skipping waiting for build processing[0m
++-------------------------------------------------------------------------------------------------------------------+
+|                                              [32mSummary for gym 2.242.0[0m                                              |
++-------------------------------------------------------+-----------------------------------------------------------+
+| project                                               | swift/GHShopper.xcodeproj                                 |
+| scheme                                                | GHShopper                                                 |
+| configuration                                         | Release                                                   |
+| export_method                                         | app-store                                                 |
+| export_team_id                                        | 4AS6WC855S                                                |
+| export_options.provisioningProfiles.app.ghshopper.com | match AppStore app.ghshopper.com                          |
+| output_directory                                      | build/ipa                                                 |
+| output_name                                           | GHShopper                                                 |
+| clean                                                 | false                                                     |
+| silent                                                | false                                                     |
+| skip_package_ipa                                      | false                                                     |
+| skip_package_pkg                                      | false                                                     |
+| build_path                                            | /Users/runner/Library/Developer/Xcode/Archives/2026-11-28 |
+| result_bundle                                         | false                                                     |
+| buildlog_path                                         | ~/Library/Logs/gym                                        |
+| destination                                           | generic/platform=iOS                                      |
+| xcodebuild_formatter                                  | xcbeautify                                                |
+| build_timing_summary                                  | false                                                     |
+| skip_profile_detection                                | false                                                     |
+| xcodebuild_command                                    | xcodebuild                                                |
+| skip_package_dependencies_resolution                  | false                                                     |
+| disallow_xcodebuild_settings_lookup                   | false                                                     |
+| disable_package_automatic_updates                     | false                                                     |
+| skip_package_repository_fetches                       | false                                                     |
+| use_system_scm                                        | false                                                     |
+| generate_appstore_info                                | false                                                     |
+| xcode_path                                            | /Applications/Xcode_26.6.app                              |
++-------------------------------------------------------+-----------------------------------------------------------+
 
-+---------------------------------------------------+
-|                 [32mfastlane summary[0m                  |
-+------+------------------------------+-------------+
-| Step | Action                       | Time (in s) |
-+------+------------------------------+-------------+
-| 1    | default_platform             | 0           |
-| 2    | setup_ci                     | 0           |
-| 3    | app_store_connect_api_key    | 0           |
-| 4    | match                        | 9           |
-| 5    | update_code_signing_settings | 0           |
-| 6    | build_app                    | 91          |
-| 7    | upload_to_testflight         | 68          |
-+------+------------------------------+-------------+
-
-[15:12:59]: [32mfastlane.tools finished successfully 🎉[0m
+[15:46:36]: [36m$ set -o pipefail && xcodebuild -scheme GHShopper -project swift/GHShopper.xcodeproj -configuration Release -destination generic/platform\=iOS -archivePath /Users/runner/Library/Developer/Xcode/Archives/2026-11-28/GHShopper\ 2026-11-28\ 15.46.36.xcarchive archive | tee /Users/runner/Library/Logs/gym/GHShopper-GHShopper.log | xcbeautify[0m
+[15:46:36]: ▸ [35m----- xcbeautify -----[0m
+[15:46:36]: ▸ [35mVersion: 3.2.1[0m
+[15:46:36]: ▸ [35m----------------------[0m
+[15:46:38]: ▸ [35m[36;1mResolving Package Graph[0m
+[15:46:42]: ▸ [35m[32;1mResolved source packages[0m
+[15:46:42]: ▸ [35m[36;1mGoogleAdsOnDeviceConversion[0m - [1mhttps://github.com/googleads/google-ads-on-device-conversion-ios-sdk[0m @ [32m2.3.0[0m
+[15:46:42]: ▸ [35m[36;1mSwiftProtobuf[0m - [1mhttps://github.com/apple/swift-protobuf.git[0m @ [32m1.41.0[0m
+[15:46:42]: ▸ [35m[36;1mInteropForGoogle[0m - [1mhttps://github.com/google/interop-ios-for-google-sdks.git[0m @ [32m101.0.0[0m
+[15:46:42]: ▸ [35m[36;1mgRPC[0m - [1mhttps://github.com/google/grpc-binary.git[0m @ [32m1.69.1[0m
+[15:46:42]: ▸ [35m[36;1mabseil[0m - [1mhttps://github.com/google/abseil-cpp-binary.git[0m @ [32m1.2024072200.0[0m
+[15:46:42]: ▸ [35m[36;1mleveldb[0m - [1mhttps://github.com/firebase/leveldb.git[0m @ [32m1.22.5[0m
+[15:46:42]: ▸ [35m[36;1mGoogleDataTransport[0m - [1mhttps://github.com/google/GoogleDataTransport.git[0m @ [32m10.1.1[0m
+[15:46:42]: ▸ [35m[36;1mPromises[0m - [1mhttps://github.com/google/promises.git[0m @ [32m2.4.1[0m
+[15:46:42]: ▸ [35m[36;1mAppCheck[0m - [1mhttps://github.com/google/app-check.git[0m @ [32m11.3.2[0m
+[15:46:42]: ▸ [35m[36;1mGoogleAppMeasurement[0m - [1mhttps://github.com/google/GoogleAppMeasurement.git[0m @ [32m11.15.0[0m
+[15:46:42]: ▸ [35m[36;1mFirebase[0m - [1mhttps://github.com/firebase/firebase-ios-sdk[0m @ [32m11.15.0[0m
+[15:46:42]: ▸ [35m[36;1mnanopb[0m - [1mhttps://github.com/firebase/nanopb.git[0m @ [32m2.30910.1[0m
+[15:46:42]: ▸ [35m[36;1mGTMSessionFetcher[0m - [1mhttps://github.com/google/gtm-session-fetcher.git[0m @ [32m4.5.0[0m
+[15:46:42]: ▸ [35m[36;1mGoogleUtilities[0m - [1mhttps://github.com/google/GoogleUtilities.git[0m @ [32m8.1.5[0m
+[15:46:42]: ▸ [35m2026-11-28 15:46:42.658 xcodebuild[8660:30009] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.[0m
+[15:46:45]: ▸ [35m[36;1mnote: [0mBuilding targets in dependency order[0m
+[15:46:45]: ▸ [35m[36;1mnote: [0mTarget dependency graph (41 targets)[0m
+[15:46:54]: ▸ [35m[[36mthird-party-IsAppEncrypted[0m] [1mWrite Auxiliary File[0m third-party-IsAppEncrypted.modulemap[0m
+[15:46:54]: ▸ [35m[[36mthird-party-IsAppEncrypted[0m] [1mWrite Auxiliary File[0m third-party-IsAppEncrypted.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mthird-party-IsAppEncrypted[0m] [1mWrite Auxiliary File[0m third-party-IsAppEncrypted.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mthird-party-IsAppEncrypted[0m] [1mWrite Auxiliary File[0m third-party-IsAppEncrypted.LinkFileList[0m
+[15:46:54]: ▸ [35m[[36mthird-party-IsAppEncrypted[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
+[15:46:54]: ▸ [35m[[36mnanopb_nanopb[0m] [1mWrite Auxiliary File[0m nanopb_nanopb.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mnanopb_nanopb[0m] [1mWrite Auxiliary File[0m nanopb_nanopb.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mnanopb_nanopb[0m] [1mWrite Auxiliary File[0m empty-nanopb_nanopb.plist[0m
+[15:46:54]: ▸ [35m[[36mnanopb[0m] [1mWrite Auxiliary File[0m nanopb.modulemap[0m
+[15:46:54]: ▸ [35m[[36mnanopb[0m] [1mWrite Auxiliary File[0m nanopb.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mnanopb[0m] [1mWrite Auxiliary File[0m nanopb.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mnanopb[0m] [1mWrite Auxiliary File[0m 7187679823f38a2a940e0043cdf9d637-common-args.resp[0m
+[15:46:54]: ▸ [35m[[36mnanopb[0m] [1mWrite Auxiliary File[0m nanopb.LinkFileList[0m
+[15:46:54]: ▸ [35m[[36mPromises_FBLPromises[0m] [1mWrite Auxiliary File[0m empty-Promises_FBLPromises.plist[0m
+[15:46:54]: ▸ [35m[[36mPromises_FBLPromises[0m] [1mWrite Auxiliary File[0m Promises_FBLPromises.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mPromises_FBLPromises[0m] [1mWrite Auxiliary File[0m Promises_FBLPromises.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-UserDefaults[0m] [1mWrite Auxiliary File[0m empty-GoogleUtilities_GoogleUtilities-UserDefaults.plist[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-UserDefaults[0m] [1mWrite Auxiliary File[0m GoogleUtilities_GoogleUtilities-UserDefaults.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-UserDefaults[0m] [1mWrite Auxiliary File[0m GoogleUtilities_GoogleUtilities-UserDefaults.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mthird-party-IsAppEncrypted[0m] [1mCopy[0m third-party-IsAppEncrypted.modulemap -> third-party-IsAppEncrypted.modulemap[0m
+[15:46:54]: ▸ [35m[[36mnanopb[0m] [1mCopy[0m nanopb.modulemap -> nanopb.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Reachability[0m] [1mWrite Auxiliary File[0m empty-GoogleUtilities_GoogleUtilities-Reachability.plist[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Reachability[0m] [1mWrite Auxiliary File[0m GoogleUtilities_GoogleUtilities-Reachability.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Reachability[0m] [1mWrite Auxiliary File[0m GoogleUtilities_GoogleUtilities-Reachability.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Network[0m] [1mWrite Auxiliary File[0m empty-GoogleUtilities_GoogleUtilities-Network.plist[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Network[0m] [1mWrite Auxiliary File[0m GoogleUtilities_GoogleUtilities-Network.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Network[0m] [1mWrite Auxiliary File[0m GoogleUtilities_GoogleUtilities-Network.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-NSData[0m] [1mWrite Auxiliary File[0m empty-GoogleUtilities_GoogleUtilities-NSData.plist[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-NSData[0m] [1mWrite Auxiliary File[0m GoogleUtilities_GoogleUtilities-NSData.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-NSData[0m] [1mWrite Auxiliary File[0m GoogleUtilities_GoogleUtilities-NSData.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Logger[0m] [1mWrite Auxiliary File[0m empty-GoogleUtilities_GoogleUtilities-Logger.plist[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Logger[0m] [1mWrite Auxiliary File[0m GoogleUtilities_GoogleUtilities-Logger.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Logger[0m] [1mWrite Auxiliary File[0m GoogleUtilities_GoogleUtilities-Logger.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Environment[0m] [1mWrite Auxiliary File[0m empty-GoogleUtilities_GoogleUtilities-Environment.plist[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Environment[0m] [1mWrite Auxiliary File[0m GoogleUtilities_GoogleUtilities-Environment.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Environment[0m] [1mWrite Auxiliary File[0m GoogleUtilities_GoogleUtilities-Environment.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-AppDelegateSwizzler[0m] [1mWrite Auxiliary File[0m empty-GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.plist[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-AppDelegateSwizzler[0m] [1mWrite Auxiliary File[0m GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-AppDelegateSwizzler[0m] [1mWrite Auxiliary File[0m GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mWrite Auxiliary File[0m GoogleUtilities-UserDefaults.LinkFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mWrite Auxiliary File[0m GoogleUtilities-UserDefaults.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mWrite Auxiliary File[0m GoogleUtilities-UserDefaults.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mWrite Auxiliary File[0m GoogleUtilities-UserDefaults.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.m[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.h[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mWrite Auxiliary File[0m GoogleUtilities-Reachability.LinkFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mWrite Auxiliary File[0m GoogleUtilities-Reachability.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mWrite Auxiliary File[0m GoogleUtilities-Reachability.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mWrite Auxiliary File[0m GoogleUtilities-Reachability.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.m[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.h[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mCopy[0m GoogleUtilities-UserDefaults.modulemap -> GoogleUtilities-UserDefaults.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mCopy[0m GoogleUtilities-Reachability.modulemap -> GoogleUtilities-Reachability.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mWrite Auxiliary File[0m GoogleUtilities-Network.LinkFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mWrite Auxiliary File[0m GoogleUtilities-Network.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mWrite Auxiliary File[0m GoogleUtilities-Network.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mWrite Auxiliary File[0m GoogleUtilities-Network.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.m[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.h[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mWrite Auxiliary File[0m GoogleUtilities-NSData.LinkFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mCopy[0m GoogleUtilities-Network.modulemap -> GoogleUtilities-Network.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mWrite Auxiliary File[0m GoogleUtilities-NSData.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mWrite Auxiliary File[0m GoogleUtilities-NSData.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mWrite Auxiliary File[0m GoogleUtilities-NSData.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.m[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.h[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mCopy[0m GoogleUtilities-NSData.modulemap -> GoogleUtilities-NSData.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mWrite Auxiliary File[0m GoogleUtilities-Logger.LinkFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mWrite Auxiliary File[0m GoogleUtilities-Logger.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mWrite Auxiliary File[0m GoogleUtilities-Logger.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mWrite Auxiliary File[0m GoogleUtilities-Logger.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.m[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.h[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mCopy[0m GoogleUtilities-Logger.modulemap -> GoogleUtilities-Logger.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mWrite Auxiliary File[0m GoogleUtilities-Environment.LinkFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mWrite Auxiliary File[0m GoogleUtilities-Environment.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mWrite Auxiliary File[0m GoogleUtilities-Environment.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mWrite Auxiliary File[0m GoogleUtilities-Environment.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.m[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.h[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mCopy[0m GoogleUtilities-Environment.modulemap -> GoogleUtilities-Environment.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mWrite Auxiliary File[0m GoogleUtilities-AppDelegateSwizzler.LinkFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mWrite Auxiliary File[0m GoogleUtilities-AppDelegateSwizzler.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mWrite Auxiliary File[0m GoogleUtilities-AppDelegateSwizzler.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mWrite Auxiliary File[0m GoogleUtilities-AppDelegateSwizzler.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.m[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.h[0m
+[15:46:54]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mCopy[0m GoogleUtilities-AppDelegateSwizzler.modulemap -> GoogleUtilities-AppDelegateSwizzler.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGoogleDataTransport_GoogleDataTransport[0m] [1mWrite Auxiliary File[0m empty-GoogleDataTransport_GoogleDataTransport.plist[0m
+[15:46:54]: ▸ [35m[[36mGoogleDataTransport_GoogleDataTransport[0m] [1mWrite Auxiliary File[0m GoogleDataTransport_GoogleDataTransport.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleDataTransport_GoogleDataTransport[0m] [1mWrite Auxiliary File[0m GoogleDataTransport_GoogleDataTransport.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleDataTransport[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
+[15:46:54]: ▸ [35m[[36mGoogleDataTransport[0m] [1mWrite Auxiliary File[0m GoogleDataTransport.LinkFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleDataTransport[0m] [1mWrite Auxiliary File[0m 7187679823f38a2a940e0043cdf9d637-common-args.resp[0m
+[15:46:54]: ▸ [35m[[36mGoogleDataTransport[0m] [1mWrite Auxiliary File[0m GoogleDataTransport.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGoogleDataTransport[0m] [1mWrite Auxiliary File[0m GoogleDataTransport.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleDataTransport[0m] [1mWrite Auxiliary File[0m GoogleDataTransport.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGoogleDataTransport[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.m[0m
+[15:46:54]: ▸ [35m[[36mGoogleDataTransport[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.h[0m
+[15:46:54]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCopy[0m GoogleDataTransport.modulemap -> GoogleDataTransport.modulemap[0m
+[15:46:54]: ▸ [35m[[36mGHShopper[0m] [1mWrite Auxiliary File[0m GHShopper_const_extract_protocols.json[0m
+[15:46:54]: ▸ [35m[[36mGHShopper[0m] [1mWrite Auxiliary File[0m GHShopper.SwiftFileList[0m
+[15:46:54]: ▸ [35m[[36mGHShopper[0m] [1mWrite Auxiliary File[0m GHShopper.SwiftConstValuesFileList[0m
+[15:46:54]: ▸ [35m[[36mGHShopper[0m] [1mWrite Auxiliary File[0m GHShopper.LinkFileList[0m
+[15:46:54]: ▸ [35m[[36mGHShopper[0m] [1mWrite Auxiliary File[0m GHShopper-OutputFileMap.json[0m
+[15:46:54]: ▸ [35m[[36mGHShopper[0m] [1mWrite Auxiliary File[0m GHShopper.hmap[0m
+[15:46:54]: ▸ [35m[[36mGHShopper[0m] [1mWrite Auxiliary File[0m GHShopper.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGHShopper[0m] [1mWrite Auxiliary File[0m GHShopper.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mGHShopper[0m] [1mWrite Auxiliary File[0m GHShopper-project-headers.hmap[0m
+[15:46:54]: ▸ [35m[[36mGHShopper[0m] [1mWrite Auxiliary File[0m GHShopper-own-target-headers.hmap[0m
+[15:46:54]: ▸ [35m[[36mGHShopper[0m] [1mWrite Auxiliary File[0m GHShopper-generated-files.hmap[0m
+[15:46:54]: ▸ [35m[[36mGHShopper[0m] [1mWrite Auxiliary File[0m GHShopper-all-target-headers.hmap[0m
+[15:46:54]: ▸ [35m[[36mGHShopper[0m] [1mWrite Auxiliary File[0m GHShopper-all-non-framework-target-headers.hmap[0m
+[15:46:54]: ▸ [35m[[36mGHShopper[0m] [1mWrite Auxiliary File[0m Entitlements.plist[0m
+[15:46:54]: ▸ [35m[[36mFirebase_FirebaseMessaging[0m] [1mWrite Auxiliary File[0m empty-Firebase_FirebaseMessaging.plist[0m
+[15:46:54]: ▸ [35m[[36mFirebase_FirebaseMessaging[0m] [1mWrite Auxiliary File[0m Firebase_FirebaseMessaging.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mFirebase_FirebaseMessaging[0m] [1mWrite Auxiliary File[0m Firebase_FirebaseMessaging.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mFirebase_FirebaseInstallations[0m] [1mWrite Auxiliary File[0m empty-Firebase_FirebaseInstallations.plist[0m
+[15:46:54]: ▸ [35m[[36mFirebase_FirebaseInstallations[0m] [1mWrite Auxiliary File[0m Firebase_FirebaseInstallations.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mFirebase_FirebaseInstallations[0m] [1mWrite Auxiliary File[0m Firebase_FirebaseInstallations.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mFirebase_FirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m empty-Firebase_FirebaseCoreInternal.plist[0m
+[15:46:54]: ▸ [35m[[36mFirebase_FirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m Firebase_FirebaseCoreInternal.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mFirebase_FirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m Firebase_FirebaseCoreInternal.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m FirebaseCoreInternal_const_extract_protocols.json[0m
+[15:46:54]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m FirebaseCoreInternal.SwiftFileList[0m
+[15:46:54]: ▸ [35m[[36mFirebase_FirebaseCore[0m] [1mWrite Auxiliary File[0m empty-Firebase_FirebaseCore.plist[0m
+[15:46:54]: ▸ [35m[[36mFirebase_FirebaseCore[0m] [1mWrite Auxiliary File[0m Firebase_FirebaseCore.DependencyStaticMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mFirebase_FirebaseCore[0m] [1mWrite Auxiliary File[0m Firebase_FirebaseCore.DependencyMetadataFileList[0m
+[15:46:54]: ▸ [35m[[36mFirebaseMessaging[0m] [1mWrite Auxiliary File[0m FirebaseMessaging.LinkFileList[0m
+[15:46:54]: ▸ [35m[[36mFirebaseMessaging[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
+[15:46:54]: ▸ [35m[[36mFirebaseMessaging[0m] [1mWrite Auxiliary File[0m 7187679823f38a2a940e0043cdf9d637-common-args.resp[0m
+[15:46:55]: ▸ [35m[[36mFirebaseMessaging[0m] [1mWrite Auxiliary File[0m FirebaseMessaging.modulemap[0m
+[15:46:55]: ▸ [35m[[36mFirebaseMessaging[0m] [1mWrite Auxiliary File[0m FirebaseMessaging.DependencyStaticMetadataFileList[0m
+[15:46:55]: ▸ [35m[[36mFirebaseMessaging[0m] [1mWrite Auxiliary File[0m FirebaseMessaging.DependencyMetadataFileList[0m
+[15:46:55]: ▸ [35m[[36mFirebaseMessaging[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.m[0m
+[15:46:55]: ▸ [35m[[36mFirebaseMessaging[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.h[0m
+[15:46:55]: ▸ [35m[[36mFirebaseMessaging[0m] [1mCopy[0m FirebaseMessaging.modulemap -> FirebaseMessaging.modulemap[0m
+[15:46:55]: ▸ [35m[[36mFirebaseInstallations[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
+[15:46:55]: ▸ [35m[[36mFirebaseInstallations[0m] [1mWrite Auxiliary File[0m FirebaseInstallations.LinkFileList[0m
+[15:46:55]: ▸ [35m[[36mFirebaseInstallations[0m] [1mWrite Auxiliary File[0m FirebaseInstallations.modulemap[0m
+[15:46:55]: ▸ [35m[[36mFirebaseInstallations[0m] [1mWrite Auxiliary File[0m FirebaseInstallations.DependencyStaticMetadataFileList[0m
+[15:46:55]: ▸ [35m[[36mFirebaseInstallations[0m] [1mWrite Auxiliary File[0m FirebaseInstallations.DependencyMetadataFileList[0m
+[15:46:55]: ▸ [35m[[36mFirebaseInstallations[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.m[0m
+[15:46:55]: ▸ [35m[[36mFirebaseInstallations[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.h[0m
+[15:46:55]: ▸ [35m[[36mFirebaseInstallations[0m] [1mCopy[0m FirebaseInstallations.modulemap -> FirebaseInstallations.modulemap[0m
+[15:46:55]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m FirebaseCoreInternal.SwiftConstValuesFileList[0m
+[15:46:55]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m FirebaseCoreInternal.LinkFileList[0m
+[15:46:55]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m FirebaseCoreInternal-OutputFileMap.json[0m
+[15:46:55]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m FirebaseCoreInternal.modulemap[0m
+[15:46:55]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m FirebaseCoreInternal.DependencyStaticMetadataFileList[0m
+[15:46:55]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m FirebaseCoreInternal.DependencyMetadataFileList[0m
+[15:46:55]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.swift[0m
+[15:46:55]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mCopy[0m FirebaseCoreInternal.modulemap -> FirebaseCoreInternal.modulemap[0m
+[15:46:55]: ▸ [35m[[36mFirebaseCore[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
+[15:46:55]: ▸ [35m[[36mFirebaseCore[0m] [1mWrite Auxiliary File[0m FirebaseCore.LinkFileList[0m
+[15:46:55]: ▸ [35m[[36mFirebaseCore[0m] [1mWrite Auxiliary File[0m FirebaseCore.modulemap[0m
+[15:46:55]: ▸ [35m[[36mFirebaseCore[0m] [1mWrite Auxiliary File[0m FirebaseCore.DependencyStaticMetadataFileList[0m
+[15:46:55]: ▸ [35m[[36mFirebaseCore[0m] [1mWrite Auxiliary File[0m FirebaseCore.DependencyMetadataFileList[0m
+[15:46:55]: ▸ [35m[[36mFirebaseCore[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.m[0m
+[15:46:55]: ▸ [35m[[36mFirebaseCore[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.h[0m
+[15:46:55]: ▸ [35m[[36mFirebaseCore[0m] [1mCopy[0m FirebaseCore.modulemap -> FirebaseCore.modulemap[0m
+[15:46:55]: ▸ [35m[[36mFirebase[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
+[15:46:55]: ▸ [35m[[36mFirebase[0m] [1mWrite Auxiliary File[0m Firebase.LinkFileList[0m
+[15:46:55]: ▸ [35m[[36mFirebase[0m] [1mWrite Auxiliary File[0m Firebase.DependencyStaticMetadataFileList[0m
+[15:46:55]: ▸ [35m[[36mFirebase[0m] [1mWrite Auxiliary File[0m Firebase.DependencyMetadataFileList[0m
+[15:46:55]: ▸ [35m[[36mFBLPromises[0m] [1mWrite Auxiliary File[0m e6072d4f65d7061329687fe24e3d63a7-common-args.resp[0m
+[15:46:55]: ▸ [35m[[36mFBLPromises[0m] [1mWrite Auxiliary File[0m FBLPromises.LinkFileList[0m
+[15:46:55]: ▸ [35m[[36mFBLPromises[0m] [1mWrite Auxiliary File[0m FBLPromises.DependencyStaticMetadataFileList[0m
+[15:46:55]: ▸ [35m[[36mFBLPromises[0m] [1mWrite Auxiliary File[0m FBLPromises.DependencyMetadataFileList[0m
+[15:46:55]: ▸ [35m[[36mFBLPromises[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.m[0m
+[15:46:55]: ▸ [35m[[36mFBLPromises[0m] [1mWrite Auxiliary File[0m resource_bundle_accessor.h[0m
+[15:46:55]: ▸ [35m[[36mnanopb_nanopb[0m] [1mProcessing[0m empty-nanopb_nanopb.plist[0m
+[15:46:55]: ▸ [35m[[36mnanopb_nanopb[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
+[15:46:55]: ▸ [35m[[36mPromises_FBLPromises[0m] [1mProcessing[0m empty-Promises_FBLPromises.plist[0m
+[15:46:55]: ▸ [35m[[36mPromises_FBLPromises[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-UserDefaults[0m] [1mProcessing[0m empty-GoogleUtilities_GoogleUtilities-UserDefaults.plist[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-UserDefaults[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
+[15:46:55]: ▸ [35m[[36mnanopb_nanopb[0m] [1mRegisterExecutionPolicyException[0m nanopb_nanopb.bundle[0m
+[15:46:55]: ▸ [35m[[36mPromises_FBLPromises[0m] [1mRegisterExecutionPolicyException[0m Promises_FBLPromises.bundle[0m
+[15:46:55]: ▸ [35m[[36mnanopb_nanopb[0m] [1mTouching[0m nanopb_nanopb.bundle[0m
+[15:46:55]: ▸ [35m[[36mPromises_FBLPromises[0m] [1mTouching[0m Promises_FBLPromises.bundle[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Reachability[0m] [1mProcessing[0m empty-GoogleUtilities_GoogleUtilities-Reachability.plist[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Reachability[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Network[0m] [1mProcessing[0m empty-GoogleUtilities_GoogleUtilities-Network.plist[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Network[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-UserDefaults[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-UserDefaults.bundle[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-UserDefaults[0m] [1mTouching[0m GoogleUtilities_GoogleUtilities-UserDefaults.bundle[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-NSData[0m] [1mProcessing[0m empty-GoogleUtilities_GoogleUtilities-NSData.plist[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-NSData[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Logger[0m] [1mProcessing[0m empty-GoogleUtilities_GoogleUtilities-Logger.plist[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Logger[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Environment[0m] [1mProcessing[0m empty-GoogleUtilities_GoogleUtilities-Environment.plist[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Environment[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-AppDelegateSwizzler[0m] [1mProcessing[0m empty-GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.plist[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-AppDelegateSwizzler[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Reachability[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-Reachability.bundle[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Reachability[0m] [1mTouching[0m GoogleUtilities_GoogleUtilities-Reachability.bundle[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Network[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-Network.bundle[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Network[0m] [1mTouching[0m GoogleUtilities_GoogleUtilities-Network.bundle[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-NSData[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-NSData.bundle[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-NSData[0m] [1mTouching[0m GoogleUtilities_GoogleUtilities-NSData.bundle[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Logger[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-Logger.bundle[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Logger[0m] [1mTouching[0m GoogleUtilities_GoogleUtilities-Logger.bundle[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Environment[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-Environment.bundle[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-Environment[0m] [1mTouching[0m GoogleUtilities_GoogleUtilities-Environment.bundle[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-AppDelegateSwizzler[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle[0m
+[15:46:55]: ▸ [35m[[36mGoogleUtilities_GoogleUtilities-AppDelegateSwizzler[0m] [1mTouching[0m GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle[0m
+[15:46:55]: ▸ [35m[[36mGoogleDataTransport_GoogleDataTransport[0m] [1mProcessing[0m empty-GoogleDataTransport_GoogleDataTransport.plist[0m
+[15:46:55]: ▸ [35m[[36mGoogleDataTransport_GoogleDataTransport[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
+[15:46:55]: ▸ [35m[[36mFirebase_FirebaseMessaging[0m] [1mProcessing[0m empty-Firebase_FirebaseMessaging.plist[0m
+[15:46:55]: ▸ [35m[[36mFirebase_FirebaseMessaging[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
+[15:46:55]: ▸ [35m[[36mGoogleDataTransport_GoogleDataTransport[0m] [1mRegisterExecutionPolicyException[0m GoogleDataTransport_GoogleDataTransport.bundle[0m
+[15:46:55]: ▸ [35m[[36mFirebase_FirebaseInstallations[0m] [1mProcessing[0m empty-Firebase_FirebaseInstallations.plist[0m
+[15:46:55]: ▸ [35m[[36mFirebase_FirebaseInstallations[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
+[15:46:55]: ▸ [35m[[36mGoogleDataTransport_GoogleDataTransport[0m] [1mTouching[0m GoogleDataTransport_GoogleDataTransport.bundle[0m
+[15:46:55]: ▸ [35m[[36mFirebase_FirebaseCoreInternal[0m] [1mProcessing[0m empty-Firebase_FirebaseCoreInternal.plist[0m
+[15:46:55]: ▸ [35m[[36mFirebase_FirebaseCoreInternal[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
+[15:46:55]: ▸ [35m[[36mFirebase_FirebaseMessaging[0m] [1mRegisterExecutionPolicyException[0m Firebase_FirebaseMessaging.bundle[0m
+[15:46:55]: ▸ [35m[[36mFirebase_FirebaseMessaging[0m] [1mTouching[0m Firebase_FirebaseMessaging.bundle[0m
+[15:46:55]: ▸ [35m[[36mFirebase_FirebaseInstallations[0m] [1mRegisterExecutionPolicyException[0m Firebase_FirebaseInstallations.bundle[0m
+[15:46:55]: ▸ [35m[[36mFirebase_FirebaseCore[0m] [1mProcessing[0m empty-Firebase_FirebaseCore.plist[0m
+[15:46:55]: ▸ [35m[[36mFirebase_FirebaseCore[0m] [1mCopying[0m PrivacyInfo.xcprivacy[0m
+[15:46:55]: ▸ [35m[[36mFirebase_FirebaseInstallations[0m] [1mTouching[0m Firebase_FirebaseInstallations.bundle[0m
+[15:46:55]: ▸ [35m[[36mFirebase_FirebaseCoreInternal[0m] [1mRegisterExecutionPolicyException[0m Firebase_FirebaseCoreInternal.bundle[0m
+[15:46:55]: ▸ [35m[[36mFirebase_FirebaseCore[0m] [1mRegisterExecutionPolicyException[0m Firebase_FirebaseCore.bundle[0m
+[15:46:55]: ▸ [35m[[36mFirebase_FirebaseCoreInternal[0m] [1mTouching[0m Firebase_FirebaseCoreInternal.bundle[0m
+[15:46:55]: ▸ [35m[[36mFirebase_FirebaseCore[0m] [1mTouching[0m Firebase_FirebaseCore.bundle[0m
+[15:46:58]: ▸ [35m[[36mnanopb[0m] [1mCompiling[0m pb_encode.c[0m
+[15:46:58]: ▸ [35m[[36mnanopb[0m] [1mCompiling[0m pb_decode.c[0m
+[15:46:58]: ▸ [35m[[36mnanopb[0m] [1mCompiling[0m pb_common.c[0m
+[15:46:58]: ▸ [35m[[36mnanopb[0m] [1mLinking[0m nanopb.o[0m
+[15:47:02]: ▸ [35m[[36mthird-party-IsAppEncrypted[0m] [1mCompiling[0m IsAppEncrypted.m[0m
+[15:47:02]: ▸ [35m[[36mthird-party-IsAppEncrypted[0m] [1mLinking[0m third-party-IsAppEncrypted.o[0m
+[15:47:03]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
+[15:47:03]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
+[15:47:03]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
+[15:47:03]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
+[15:47:03]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mCompiling[0m GULNSData+zlib.m[0m
+[15:47:03]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
+[15:47:03]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
+[15:47:03]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mLinking[0m GoogleUtilities-NSData.o[0m
+[15:47:03]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mCompiling[0m GULKeychainUtils.m[0m
+[15:47:03]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mCompiling[0m GULKeychainStorage.m[0m
+[15:47:03]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
+[15:47:03]: ▸ [35m[[36mGoogleUtilities-UserDefaults[0m] [1mCompiling[0m GULUserDefaults.m[0m
+[15:47:03]: ▸ [35m[[36mGoogleUtilities-Reachability[0m] [1mCompiling[0m GULReachabilityChecker.m[0m
+[15:47:03]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mCompiling[0m GULNetworkURLSession.m[0m
+[15:47:03]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mCompiling[0m GULNetworkConstants.m[0m
+[15:47:03]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mCompiling[0m GULMutableDictionary.m[0m
+[15:47:04]: ▸ [35m[[36mGoogleUtilities-Network[0m] [1mCompiling[0m GULNetwork.m[0m
+[15:47:04]: ▸ [35m[[36mGoogleUtilities-Logger[0m] [1mCompiling[0m GULLogger.m[0m
+[15:47:04]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mCompiling[0m GULNetworkInfo.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m external_privacy_context.nanopb.c[0m
+[15:47:10]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mCompiling[0m GULAppEnvironmentUtil.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mCompiling[0m GULSceneDelegateSwizzler.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleUtilities-AppDelegateSwizzler[0m] [1mCompiling[0m GULAppDelegateSwizzler.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m external_prequest_context.nanopb.c[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m compliance.nanopb.c[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m client_metrics.nanopb.c[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m cct.nanopb.c[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m resource_bundle_accessor.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORUploadBatch.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORStorageMetadata.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORStorageEventSelector.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORProductData.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORMetricsMetadata.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORMetrics.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORLogSourceMetrics.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCOREvent+GDTMetricsSupport.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCOREvent+GDTCCTSupport.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCOREndpoints.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORConsoleLogger.m[0m
+[15:47:10]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mCopy[0m arm64-apple-ios.swiftmodule -> FirebaseCoreInternal.swiftmodule[0m
+[15:47:10]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mCopy[0m arm64-apple-ios.swiftdoc -> FirebaseCoreInternal.swiftdoc[0m
+[15:47:10]: ▸ [35m[[36mFirebaseCoreInternal[0m] [1mCopy[0m arm64-apple-ios.abi.json -> FirebaseCoreInternal.abi.json[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORUploadCoordinator.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORTransport.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORTransformer.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORRegistrar.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORReachability.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORPlatform.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORMetricsController.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORMetrics+GDTCCTSupport.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORLifecycle.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORFlatFileStorage.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORFlatFileStorage+Promises.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCOREvent.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORDirectorySizeTracker.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORClock.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCORAssert.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCCTUploader.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCCTURLSessionDataResponse.m[0m
+[15:47:10]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCCTUploadOperation.m[0m
+[15:47:11]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCCTNanopbHelpers.m[0m
+[15:47:11]: ▸ [35m[[36mGoogleDataTransport[0m] [1mCompiling[0m GDTCCTCompressionHelper.m[0m
+[15:47:11]: ▸ [35m[[36mFirebase[0m] [1mCompiling[0m dummy.m[0m
+[15:47:11]: ▸ [35m[[36mFirebase[0m] [1mLinking[0m Firebase.o[0m
+[15:47:11]: ▸ [35m[[36mthird-party-IsAppEncrypted[0m] [1mRegisterExecutionPolicyException[0m third-party-IsAppEncrypted.o[0m
+[15:47:11]: ▸ [35m[[36mnanopb[0m] [1mRegisterExecutionPolicyException[0m nanopb.o[0m
+[15:47:11]: ▸ [35m[[36mGoogleUtilities-Environment[0m] [1mLinking[0m GoogleUtilities-Environment.o[0m
+[15:47:11]: ▸ [35m[[36mGoogleUtilities-NSData[0m] [1mRegisterExecutionPolicyException[0m GoogleUtilities-NSData.o[0m
+[15:47:11]: ▸ [35m[[36mGHShopper[0m] [1mGenerate Asset Symbols[0m Assets.xcassets[0m
