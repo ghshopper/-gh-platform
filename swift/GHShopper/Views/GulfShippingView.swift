@@ -93,7 +93,7 @@ struct GulfShippingView: View {
             s = r["data"].dict
             meta = r["countries"].array.compactMap(\.dict)
             fee = r["data"]["fee"].string ?? "5"
-        } catch { error = error.localizedDescription }
+        } catch { self.error = error.localizedDescription }
     }
 
     private func save() async {
