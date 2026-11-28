@@ -26,9 +26,10 @@ struct OrderFormView: View {
     @State private var error: String?
     @State private var pickCustomer = false
 
-    init(customerId: String? = nil, onCreated: @escaping (String) -> Void = { _ in }) {
+    init(customerId: String? = nil, tripId: String? = nil, onCreated: @escaping (String) -> Void = { _ in }) {
         self.onCreated = onCreated
         _customerId = State(initialValue: customerId)
+        _tripId = State(initialValue: tripId)
     }
 
     private var itemsTotal: Double { items.reduce(0) { $0 + $1.price.omrValue } }
@@ -138,7 +139,9 @@ struct ItemFormView: View {
     var item: OrderItem?
     @EnvironmentObject var store: Store
     @Environment(\.dismiss) private var dismiss
-    @State private var brand = "", name = "", details = ""
+    @State private var brand = ""
+    @State private var name = ""
+    @State private var details = ""
     @State private var price = PriceDraft()
     @State private var saving = false
     @State private var error: String?

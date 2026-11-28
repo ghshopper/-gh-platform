@@ -14,8 +14,6 @@ struct PendingView: View {
 }
 
 struct ProductsView: View { var body: some View { PendingView(title: "المنتجات") } }
-struct TripsView: View { var body: some View { PendingView(title: "الرحلات") } }
-struct TripDetailView: View { let tripId: String; var body: some View { PendingView(title: "الرحلة") } }
 struct PurchasesView: View { var body: some View { PendingView(title: "فواتير الشراء") } }
 struct RequestsView: View { var body: some View { PendingView(title: "طلبات القطع") } }
 struct DriversView: View { var body: some View { PendingView(title: "المناديب") } }

@@ -210,7 +210,11 @@ struct CustomerFormView: View {
     var onSaved: (Customer) -> Void = { _ in }
     @EnvironmentObject var store: Store
     @Environment(\.dismiss) private var dismiss
-    @State private var name = "", phone = "", city = "", address = "", notes = ""
+    @State private var name = ""
+    @State private var phone = ""
+    @State private var city = ""
+    @State private var address = ""
+    @State private var notes = ""
     @State private var male = false
     @State private var saving = false
     @State private var error: String?
