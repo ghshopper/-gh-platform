@@ -215,6 +215,9 @@ struct MorePage: View {
 
     private var settingsSection: some View {
         GHSection {
+            Tile("الإشعارات", subtitle: "اختر وش يوصلك على هذا الجهاز",
+                 action: { pushPage(NotificationSettingsPage()) },
+                 leading: { IconBox("bell.badge.fill", color: GH.red) })
             Tile("مدة التوصيل", subtitle: etaSubtitle,
                  action: { pushPage(DeliveryTimesPage()) },
                  leading: { IconBox("clock.fill", color: GH.amber) })

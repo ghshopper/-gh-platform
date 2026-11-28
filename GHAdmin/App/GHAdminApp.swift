@@ -248,78 +248,167 @@ struct Tabs: View {
 }
 
 
-/// The signed-in staff app: on iPad the side menu stays beside every page (pushed pages open next to it).
+/// The signed-in staff app. iPad (like Shopify): the side menu, the section's
+/// list, and the opened page beside the list. iPhone: the bottom tabs.
 struct AdminShell: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @AppStorage("gh_tab") private var index = 0
     @ObservedObject private var api = Api.shared
     @ObservedObject private var store = Store.shared
+    @ObservedObject private var nav = Nav.shared
+    @State private var shortcut: String?
 
     var body: some View {
         if sizeClass == .regular {
-            let visible = Tabs.visible(api.access)
-            let current = visible.contains(index) ? index : (visible.first ?? 4)
-            HStack(spacing: 0) {
-                SideBar(items: Tabs.items, visible: visible, current: current, badge: store.chatsUnread) { i in
-                    Haptic.select()
-                    index = i
-                    Nav.shared.popToRoot()
+            GeometryReader { g in
+                let wide = g.size.width >= 1100
+                let visible = Tabs.visible(api.access)
+                let current = visible.contains(index) ? index : (visible.first ?? 4)
+                HStack(spacing: 0) {
+                    SideBar(items: Tabs.items, visible: visible, current: shortcut == nil ? current : -1, shortcut: shortcut,
+                            badge: store.chatsUnread, compact: !wide) { i in
+                        Haptic.select()
+                        index = i
+                        shortcut = nil
+                        Nav.shared.popToRoot()
+                    } open: { key in
+                        Haptic.select()
+                        shortcut = key
+                        Nav.shared.popToRoot()
+                        SideBar.open(key)
+                    }
+                    Rectangle().fill(GH.separator).frame(width: 0.5).ignoresSafeArea()
+                    SplitNavHost(listWidth: wide ? 400 : 360) { Tabs() } empty: { SplitEmpty() }
+                        .frame(maxWidth: .infinity)
                 }
-                Rectangle().fill(GH.separator).frame(width: 0.5).ignoresSafeArea()
-                NavHost { Tabs() }.frame(maxWidth: .infinity)
+                .background(GH.bg.ignoresSafeArea())
+                .onChange(of: nav.path.isEmpty) { _, empty in if empty { shortcut = nil } }
             }
-            .background(GH.bg.ignoresSafeArea())
         } else {
             NavHost { Tabs() }
         }
     }
 }
 
-/// iPad: the main sections on the side, the brand on top.
+/// iPad: the wide column before anything is opened.
+private struct SplitEmpty: View {
+    var body: some View {
+        VStack(spacing: 14) {
+            GHImage.logo.resizable().scaledToFit().frame(height: 90).opacity(0.9)
+            Text("اختر طلب أو عميل من القائمة").font(.gh(17, .semibold)).foregroundStyle(GH.label)
+            Text("يفتح هنا جنب القائمة").font(.gh(14)).foregroundStyle(GH.secondary)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(GH.bg.ignoresSafeArea())
+        .toolbar(.hidden, for: .navigationBar)
+    }
+}
+
+/// iPad: the main sections on the side, then shortcuts to the busiest pages.
 private struct SideBar: View {
     let items: [(icon: String, selected: String, label: String)]
     let visible: [Int]
     let current: Int
+    let shortcut: String?
     let badge: Int
+    var compact = false
     let pick: (Int) -> Void
+    let open: (String) -> Void
     @ObservedObject private var api = Api.shared
+    @ObservedObject private var store = Store.shared
+
+    /// Shortcuts (each only for staff allowed that part).
+    private var shortcuts: [(key: String, icon: String, label: String, count: Int)] {
+        var out: [(String, String, String, Int)] = []
+        let a = api.access
+        if a.can("customers") { out.append(("chats", "bubble.left.and.bubble.right", "المحادثات", store.chatsUnread)) }
+        if a.can("orders") || a.full {
+            out.append(("requests", "sparkles", "طلبات القطع", store.requests.filter { $0.isOpen }.count))
+            out.append(("drivers", "car", "المناديب", 0))
+            out.append(("shopping", "cart", "وضع التسوق", 0))
+        }
+        if a.can("products") { out.append(("products", "bag", "المنتجات", 0)) }
+        if a.can("orders") || a.full { out.append(("summary", "chart.pie", "الأرباح", 0)) }
+        return out
+    }
+
+    @MainActor static func open(_ key: String) {
+        switch key {
+        case "chats": pushPage(ChatsPage())
+        case "requests": pushPage(RequestsPage())
+        case "drivers": pushPage(DriversPage())
+        case "shopping": pushPage(ShoppingModePage())
+        case "products": pushPage(ProductsPage())
+        case "summary": pushPage(SummaryPage())
+        default: break
+        }
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("GH SHOPPER").font(.gh(15, .semibold)).tracking(3).foregroundStyle(GH.gold)
-                Text(api.access.label ?? "لوحة الإدارة").font(.gh(13)).foregroundStyle(GH.secondary)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 4) {
+                if compact {
+                    GHImage.logo.resizable().scaledToFit().frame(width: 40).frame(maxWidth: .infinity).padding(.vertical, 16)
+                } else {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("GH SHOPPER").font(.gh(15, .semibold)).tracking(3).foregroundStyle(GH.gold)
+                        Text(api.access.label ?? "لوحة الإدارة").font(.gh(13)).foregroundStyle(GH.secondary)
+                    }
+                    .padding(.horizontal, 14).padding(.top, 18).padding(.bottom, 14)
+                }
+                ForEach(visible, id: \.self) { i in
+                    row(icon: i == current ? items[i].selected : items[i].icon, label: items[i].label, on: i == current,
+                        count: (i == 0 || i == 4) ? badge : 0) { pick(i) }
+                }
+                if !shortcuts.isEmpty {
+                    if compact {
+                        Rectangle().fill(GH.separator).frame(height: 0.5).padding(.vertical, 8).padding(.horizontal, 10)
+                    } else {
+                        Text("اختصارات").font(.gh(12, .medium)).foregroundStyle(GH.secondary)
+                            .padding(.horizontal, 14).padding(.top, 18).padding(.bottom, 4)
+                    }
+                    ForEach(shortcuts, id: \.key) { s in
+                        row(icon: s.icon, label: s.label, on: shortcut == s.key, count: s.count) { open(s.key) }
+                    }
+                }
             }
-            .padding(.horizontal, 14).padding(.top, 18).padding(.bottom, 14)
-            ForEach(visible, id: \.self) { i in
-                Button { pick(i) } label: {
+            .padding(.horizontal, compact ? 6 : 10)
+        }
+        .frame(width: compact ? 76 : 250)
+        .frame(maxHeight: .infinity, alignment: .top)
+        .background(GH.tabBar.ignoresSafeArea())
+    }
+
+    private func row(icon: String, label: String, on: Bool, count: Int, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Group {
+                if compact {
+                    VStack(spacing: 3) {
+                        Image(systemName: icon).font(.system(size: 19))
+                            .overlay(alignment: .topTrailing) { if count > 0 { Circle().fill(GH.red).frame(width: 8, height: 8).offset(x: 6, y: -2) } }
+                        Text(label).font(.gh(10, on ? .semibold : .regular)).lineLimit(1).minimumScaleFactor(0.7)
+                    }
+                    .frame(maxWidth: .infinity).padding(.vertical, 9)
+                } else {
                     HStack(spacing: 12) {
-                        Image(systemName: i == current ? items[i].selected : items[i].icon)
-                            .font(.system(size: 18))
-                            .frame(width: 26)
-                        Text(items[i].label).font(.gh(16, i == current ? .semibold : .regular))
+                        Image(systemName: icon).font(.system(size: 18)).frame(width: 26)
+                        Text(label).font(.gh(16, on ? .semibold : .regular))
                         Spacer(minLength: 0)
-                        if badge > 0 && (i == 0 || i == 4) {
-                            Text(badge > 99 ? "99+" : "\(badge)")
+                        if count > 0 {
+                            Text(count > 99 ? "99+" : "\(count)")
                                 .font(.gh(11, .semibold)).foregroundStyle(.white)
                                 .padding(.horizontal, 6).frame(minHeight: 18)
                                 .background(Capsule().fill(GH.red))
                         }
                     }
-                    .foregroundStyle(i == current ? GH.burgundy : GH.label)
                     .padding(.horizontal, 14).padding(.vertical, 11)
-                    .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(i == current ? GH.burgundy.opacity(0.09) : Color.clear))
-                    .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
             }
-            Spacer(minLength: 0)
+            .foregroundStyle(on ? GH.burgundy : GH.label)
+            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(on ? GH.burgundy.opacity(0.09) : Color.clear))
+            .contentShape(Rectangle())
         }
-        .padding(.horizontal, 10)
-        .frame(width: 250)
-        .frame(maxHeight: .infinity, alignment: .top)
-        .background(GH.tabBar.ignoresSafeArea())
+        .buttonStyle(.plain)
     }
 }
 

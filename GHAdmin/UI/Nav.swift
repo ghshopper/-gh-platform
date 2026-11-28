@@ -5,7 +5,9 @@ import UIKit
 struct Screen: Identifiable, Hashable {
     let id = UUID()
     let view: AnyView
-    init<V: View>(_ v: V) { view = AnyView(v) }
+    /// The page's type (OrderDetailPage…), so iPad can swap one order for another.
+    let kind: String
+    init<V: View>(_ v: V) { view = AnyView(v); kind = String(describing: V.self) }
     static func == (a: Screen, b: Screen) -> Bool { a.id == b.id }
     func hash(into h: inout Hasher) { h.combine(id) }
 }
@@ -28,9 +30,21 @@ final class Nav: ObservableObject {
     @Published var path: [Screen] = []
     @Published var modals: [Modal] = []
 
+    /// iPad: the list stays on the side and pushed pages open beside it.
+    var split = false
+
     /// Pushes a page on the top-most stack (inside the open form, if any).
+    /// iPad: opening another page of the same kind as the one beside the list
+    /// (another order, another customer) replaces it instead of stacking up.
     func push<V: View>(_ v: V) {
-        if modals.isEmpty { path.append(Screen(v)) } else { modals[modals.count - 1].path.append(Screen(v)) }
+        let screen = Screen(v)
+        if !modals.isEmpty {
+            modals[modals.count - 1].path.append(screen)
+        } else if split, let first = path.first, first.kind == screen.kind {
+            path = [screen]
+        } else {
+            path.append(screen)
+        }
     }
 
     /// Opens a full-screen form.
@@ -114,6 +128,31 @@ struct NavHost<Root: View>: View {
     private func modalBinding(_ level: Int) -> Binding<Modal?> {
         Binding(get: { nav.modals.indices.contains(level) ? nav.modals[level] : nil },
                 set: { v in if v == nil, nav.modals.count > level { nav.modals.removeSubrange(level...) } })
+    }
+}
+
+/// iPad: the section's page in a list column, pushed pages in the wide column beside it.
+struct SplitNavHost<List_: View, Empty: View>: View {
+    @ObservedObject var nav = Nav.shared
+    var listWidth: CGFloat = 380
+    @ViewBuilder let list: () -> List_
+    @ViewBuilder let empty: () -> Empty
+
+    var body: some View {
+        HStack(spacing: 0) {
+            NavigationStack { list() }
+                .frame(width: listWidth)
+            Rectangle().fill(GH.separator).frame(width: 0.5).ignoresSafeArea()
+            NavigationStack(path: $nav.path) {
+                empty().navigationDestination(for: Screen.self) { $0.view }
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .fullScreenCover(item: Binding(get: { nav.modals.first }, set: { v in if v == nil, !nav.modals.isEmpty { nav.modals.removeAll() } })) { _ in
+            ModalLevel(level: 0)
+        }
+        .onAppear { nav.split = true }
+        .onDisappear { nav.split = false }
     }
 }
 

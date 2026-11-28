@@ -13,6 +13,8 @@ final class Push: NSObject, ObservableObject {
 
     private var configured = false
     private var sentFor: String?
+    /// This device's Firebase token (for the notification settings page).
+    @Published private(set) var token: String?
     /// A notification tapped before the tabs were ready.
     private var pending: [AnyHashable: Any]?
 
@@ -41,6 +43,7 @@ final class Push: NSObject, ObservableObject {
     }
 
     func register(_ token: String) async {
+        self.token = token
         let key = "\(Api.shared.session?.token ?? ""):\(token)"
         guard sentFor != key, let s = Api.shared.session else { return }
         // A driver must never land on the staff list (/ps/push-device is staff only).
@@ -58,6 +61,10 @@ final class Push: NSObject, ObservableObject {
         case "review", "review_service": return "star.fill"
         case "driver_order": return "car.fill"
         case "driver_failed": return "exclamationmark.triangle.fill"
+        case "driver_delivered": return "checkmark.seal.fill"
+        case "driver_picked": return "car.fill"
+        case "web_payment": return "creditcard.fill"
+        case "new_customer": return "person.badge.plus"
         case "driver_handover", "handover", "handover_confirmed", "handover_rejected": return "banknote.fill"
         case "investments": return "shield.lefthalf.filled"
         default: return "bell.fill"
