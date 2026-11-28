@@ -1,1 +1,3 @@
-** BUILD SUCCEEDED **
+** BUILD FAILED **
+/Users/runner/work/-gh-platform/-gh-platform/swift/GHShopper/Views/GulfShippingView.swift:96:19: error: cannot assign to value: 'error' is immutable
+/Users/runner/work/-gh-platform/-gh-platform/swift/GHShopper/Views/GulfShippingView.swift:96:33: error: cannot assign value of type 'String' to type 'any Error'
