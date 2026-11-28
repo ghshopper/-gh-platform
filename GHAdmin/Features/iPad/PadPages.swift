@@ -214,6 +214,9 @@ struct PadDashboard: View {
                         Text("أعلى: \(omr(best.1))").font(.gh(12, .medium)).foregroundStyle(GH.gold)
                     }
                 }
+                if buckets.allSatisfy({ $0.1 <= 0 }) {
+                    Text("ما في مبيعات في هذي الفترة").font(.gh(14)).foregroundStyle(GH.secondary).frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
                 Chart(buckets, id: \.0) { b in
                     BarMark(x: .value("اليوم", b.0, unit: byYear ? .month : .day), y: .value("المبيعات", b.1))
                         .foregroundStyle(b.0 == best?.0 && b.1 > 0 ? GH.gold : GH.burgundyDeep)
@@ -222,6 +225,7 @@ struct PadDashboard: View {
                 .chartYAxis { AxisMarks(position: .leading) { _ in AxisGridLine().foregroundStyle(GH.separator); AxisValueLabel().font(.gh(10)) } }
                 .chartXAxis { AxisMarks(values: .automatic(desiredCount: 6)) { _ in AxisValueLabel(format: byYear ? .dateTime.month(.abbreviated) : .dateTime.day()).font(.gh(10)) } }
                 .environment(\.layoutDirection, .leftToRight)
+                }
             }
         }
     }
@@ -314,9 +318,9 @@ struct PadDashboard: View {
                                 Text(store.customerName(o)).font(.gh(14.5, .semibold)).foregroundStyle(GH.label).lineLimit(1)
                                 Text(o.invoiceNo).font(.gh(12)).foregroundStyle(GH.secondary)
                             }
-                            Spacer()
-                            PadStatus(status: o.overallStatus)
-                            Text(omr(o.total)).font(.gh(14, .semibold)).monospacedDigit().foregroundStyle(GH.label).frame(width: 110, alignment: .trailing)
+                            Spacer(minLength: 6)
+                            PadStatus(status: o.overallStatus).fixedSize()
+                            Text(omr(o.total)).font(.gh(14, .semibold)).monospacedDigit().foregroundStyle(GH.label).lineLimit(1).fixedSize()
                         }
                         .padding(.horizontal, 18).padding(.vertical, 10)
                         .contentShape(Rectangle())
@@ -370,6 +374,8 @@ struct PadOrders: View {
             }
             .sorted { ($0.createdAt ?? .distantPast) > ($1.createdAt ?? .distantPast) }
 
+        GeometryReader { g in
+        let narrow = g.size.width < 980
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 HStack {
@@ -408,10 +414,10 @@ struct PadOrders: View {
                 }
                 PadCard(padding: 0) {
                     VStack(spacing: 0) {
-                        row(header: true, cells: ["رقم الفاتورة", "العميل", "القطع", "المبلغ", "التاريخ", "الدفع", "الحالة"])
+                        header(narrow)
                         ForEach(Array(list.prefix(limit).enumerated()), id: \.element.id) { _, o in
                             Rectangle().fill(GH.separator).frame(height: 0.5)
-                            Button { pushPage(OrderDetailPage(orderId: o.id)) } label: { orderRow(o) }.buttonStyle(.plain)
+                            Button { pushPage(OrderDetailPage(orderId: o.id)) } label: { orderRow(o, narrow: narrow) }.buttonStyle(.plain)
                         }
                         if list.isEmpty {
                             Text("ما في طلبات").font(.gh(14)).foregroundStyle(GH.secondary).padding(30)
@@ -426,6 +432,7 @@ struct PadOrders: View {
             .padding(24)
         }
         .refreshable { await store.refresh() }
+        }
         .background(GH.bg.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
     }
@@ -464,35 +471,42 @@ struct PadOrders: View {
         }.buttonStyle(.plain)
     }
 
-    private static let widths: [CGFloat?] = [120, nil, nil, 110, 92, 120, 130]
-
-    private func row(header: Bool, cells: [String]) -> some View {
+    /// Column titles; portrait drops the pieces and date columns.
+    private func header(_ narrow: Bool) -> some View {
         HStack(spacing: 12) {
-            ForEach(cells.indices, id: \.self) { i in
-                Text(cells[i]).font(.gh(12, .medium)).foregroundStyle(GH.secondary)
-                    .frame(width: Self.widths[i], alignment: .leading)
-                    .frame(maxWidth: Self.widths[i] == nil ? .infinity : nil, alignment: .leading)
-            }
+            h("رقم الفاتورة").frame(width: narrow ? 86 : 110, alignment: .leading)
+            h("العميل").frame(minWidth: 120, maxWidth: .infinity, alignment: .leading).layoutPriority(1)
+            if !narrow { h("القطع").frame(minWidth: 100, maxWidth: .infinity, alignment: .leading) }
+            h("المبلغ").frame(width: 104, alignment: .leading)
+            if !narrow { h("التاريخ").frame(width: 88, alignment: .leading) }
+            h("الدفع").frame(width: narrow ? 96 : 116, alignment: .leading)
+            h("الحالة").frame(width: 122, alignment: .leading)
         }
         .padding(.horizontal, 18).padding(.vertical, 12)
         .background(GH.panel.opacity(0.6))
     }
 
-    private func orderRow(_ o: Order) -> some View {
+    private func h(_ t: String) -> some View { Text(t).font(.gh(12, .medium)).foregroundStyle(GH.secondary).lineLimit(1) }
+
+    private func orderRow(_ o: Order, narrow: Bool) -> some View {
         let c = store.customer(o.customerId)
-        let w = Self.widths
         return HStack(spacing: 12) {
-            Text(o.invoiceNo).font(.gh(13.5, .semibold)).foregroundStyle(GH.label).frame(width: w[0], alignment: .leading)
+            Text(o.invoiceNo).font(.gh(13.5, .semibold)).foregroundStyle(GH.label).lineLimit(1).minimumScaleFactor(0.7)
+                .frame(width: narrow ? 86 : 110, alignment: .leading)
             VStack(alignment: .leading, spacing: 1) {
                 Text(c?.name ?? "—").font(.gh(14, .semibold)).foregroundStyle(GH.label).lineLimit(1)
-                if let p = c?.phone { Text(p).font(.gh(11.5)).foregroundStyle(GH.tertiary) }
+                Text(narrow ? (o.activeItems.first.map { $0.brand ?? $0.name } ?? dateStr(o.createdAt)) : (c?.phone ?? ""))
+                    .font(.gh(11.5)).foregroundStyle(GH.tertiary).lineLimit(1)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Text(o.activeItems.prefix(2).map { $0.brand ?? $0.name }.joined(separator: "، ") + (o.activeItems.count > 2 ? " +\(o.activeItems.count - 2)" : ""))
-                .font(.gh(13)).foregroundStyle(GH.secondary).lineLimit(1)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            Text(omr(o.total)).font(.gh(13.5, .semibold)).monospacedDigit().foregroundStyle(GH.label).frame(width: w[3], alignment: .leading)
-            Text(dateStr(o.createdAt)).font(.gh(12.5)).foregroundStyle(GH.secondary).frame(width: w[4], alignment: .leading)
+            .frame(minWidth: 120, maxWidth: .infinity, alignment: .leading).layoutPriority(1)
+            if !narrow {
+                Text(o.activeItems.prefix(2).map { $0.brand ?? $0.name }.joined(separator: "، ") + (o.activeItems.count > 2 ? " +\(o.activeItems.count - 2)" : ""))
+                    .font(.gh(13)).foregroundStyle(GH.secondary).lineLimit(1)
+                    .frame(minWidth: 100, maxWidth: .infinity, alignment: .leading)
+            }
+            Text(omr(o.total)).font(.gh(13.5, .semibold)).monospacedDigit().foregroundStyle(GH.label).lineLimit(1).minimumScaleFactor(0.7)
+                .frame(width: 104, alignment: .leading)
+            if !narrow { Text(dateStr(o.createdAt)).font(.gh(12.5)).foregroundStyle(GH.secondary).frame(width: 88, alignment: .leading) }
             Group {
                 if o.hasBalance {
                     Text("باقي \(omr(o.remaining))").foregroundStyle(GH.red)
@@ -500,8 +514,8 @@ struct PadOrders: View {
                     Text(o.paidOnline ? "مدفوع أونلاين" : "مدفوع").foregroundStyle(GH.green)
                 }
             }
-            .font(.gh(12, .medium)).lineLimit(1).minimumScaleFactor(0.7).frame(width: w[5], alignment: .leading)
-            PadStatus(status: o.overallStatus).frame(width: w[6], alignment: .leading)
+            .font(.gh(12, .medium)).lineLimit(1).minimumScaleFactor(0.6).frame(width: narrow ? 96 : 116, alignment: .leading)
+            PadStatus(status: o.overallStatus).frame(width: 122, alignment: .leading)
         }
         .padding(.horizontal, 18).padding(.vertical, 11)
         .contentShape(Rectangle())
