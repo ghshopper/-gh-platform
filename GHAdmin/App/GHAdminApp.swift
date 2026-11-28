@@ -193,8 +193,8 @@ struct Tabs: View {
 
     @ViewBuilder private var page: some View {
         switch current {
-        case 0: TodayPage()
-        case 1: OrdersPage()
+        case 0: if sizeClass == .regular { PadDashboard() } else { TodayPage() }
+        case 1: if sizeClass == .regular { PadOrders() } else { OrdersPage() }
         case 2: CustomersPage()
         case 3: TripsPage()
         default: MorePage()
@@ -278,8 +278,16 @@ struct AdminShell: View {
                         SideBar.open(key)
                     }
                     Rectangle().fill(GH.separator).frame(width: 0.5).ignoresSafeArea()
-                    SplitNavHost(listWidth: wide ? 400 : 360) { Tabs() } empty: { SplitEmpty() }
-                        .frame(maxWidth: .infinity)
+                    Group {
+                        // home and orders use the whole width (dashboard and table); the rest
+                        // keep their list beside the opened page
+                        if current == 0 || current == 1 {
+                            NavHost { Tabs() }
+                        } else {
+                            SplitNavHost(listWidth: wide ? 400 : 360) { Tabs() } empty: { SplitEmpty() }
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
                 }
                 .background(GH.bg.ignoresSafeArea())
                 .onChange(of: nav.path.isEmpty) { _, empty in if empty { shortcut = nil } }
