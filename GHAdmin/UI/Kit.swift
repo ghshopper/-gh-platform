@@ -10,6 +10,8 @@ struct GHPage<Content: View, Trailing: View, Leading: View, Bottom: View>: View 
     let title: String
     var onRefresh: (() async -> Void)?
     var largeTitle = true
+    /// iPad: use more of the screen (pages laid out in two columns).
+    var wide = false
     @ViewBuilder var trailing: () -> Trailing
     @ViewBuilder var leading: () -> Leading
     @ViewBuilder var bottom: () -> Bottom
@@ -20,7 +22,7 @@ struct GHPage<Content: View, Trailing: View, Leading: View, Bottom: View>: View 
             LazyVStack(alignment: .leading, spacing: 0) { content() }
                 .padding(.bottom, 40)
                 // iPad: a readable column in the middle of the wide screen
-                .frame(maxWidth: 880)
+                .frame(maxWidth: wide ? 1240 : 880)
                 .frame(maxWidth: .infinity)
         }
         .scrollDismissesKeyboard(.interactively)
@@ -52,7 +54,7 @@ struct GHPage<Content: View, Trailing: View, Leading: View, Bottom: View>: View 
 }
 
 extension GHPage {
-    init(_ title: String, onRefresh: (() async -> Void)? = nil, largeTitle: Bool = true,
+    init(_ title: String, onRefresh: (() async -> Void)? = nil, largeTitle: Bool = true, wide: Bool = false,
          @ViewBuilder trailing: @escaping () -> Trailing = { EmptyView() },
          @ViewBuilder leading: @escaping () -> Leading = { EmptyView() },
          @ViewBuilder bottom: @escaping () -> Bottom = { EmptyView() },
@@ -60,6 +62,7 @@ extension GHPage {
         self.title = title
         self.onRefresh = onRefresh
         self.largeTitle = largeTitle
+        self.wide = wide
         self.trailing = trailing
         self.leading = leading
         self.bottom = bottom
@@ -686,6 +689,26 @@ struct RemoteImage: View {
         .task(id: (url ?? "") + (path ?? "")) {
             if let url { resolved = URL(string: url) }
             else if let path, let u = try? await Store.shared.photoUrl(path) { resolved = URL(string: u) }
+        }
+    }
+}
+
+
+/// iPad: two columns side by side (main and side); iPhone: one after the other.
+struct PadColumns<Main: View, Side: View>: View {
+    @Environment(\.horizontalSizeClass) private var size
+    var sideWidth: CGFloat = 420
+    @ViewBuilder var main: () -> Main
+    @ViewBuilder var side: () -> Side
+    var body: some View {
+        if size == .regular {
+            HStack(alignment: .top, spacing: 0) {
+                VStack(alignment: .leading, spacing: 0) { main() }.frame(maxWidth: .infinity)
+                VStack(alignment: .leading, spacing: 0) { side() }.frame(width: sideWidth)
+            }
+        } else {
+            main()
+            side()
         }
     }
 }

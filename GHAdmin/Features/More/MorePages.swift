@@ -24,14 +24,17 @@ struct MorePage: View {
     init() {}
 
     var body: some View {
-        GHPage("المزيد") {
-            storeSection
-            growthSection
-            customersSection
-            if api.access.can("orders") || api.access.full { mainSection }
-            if api.access.full { settingsSection }
-            if api.access.can("settings") { teamSection }
-            logoutSection
+        GHPage("المزيد", wide: true) {
+            PadColumns(sideWidth: 520) {
+                storeSection
+                growthSection
+                customersSection
+            } side: {
+                if api.access.can("orders") || api.access.full { mainSection }
+                if api.access.full { settingsSection }
+                if api.access.can("settings") { teamSection }
+                logoutSection
+            }
             Text("GH Shopper · 1.1").font(TS.small).foregroundStyle(GH.secondary)
                 .frame(maxWidth: .infinity).padding(.top, 24)
         }

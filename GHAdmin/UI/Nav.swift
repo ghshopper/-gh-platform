@@ -122,7 +122,7 @@ struct NavHost<Root: View>: View {
         NavigationStack(path: $nav.path) {
             root().navigationDestination(for: Screen.self) { $0.view }
         }
-        .fullScreenCover(item: modalBinding(0)) { _ in ModalLevel(level: 0) }
+        .modalCover(item: modalBinding(0)) { _ in ModalLevel(level: 0) }
     }
 
     private func modalBinding(_ level: Int) -> Binding<Modal?> {
@@ -148,11 +148,32 @@ struct SplitNavHost<List_: View, Empty: View>: View {
             }
             .frame(maxWidth: .infinity)
         }
-        .fullScreenCover(item: Binding(get: { nav.modals.first }, set: { v in if v == nil, !nav.modals.isEmpty { nav.modals.removeAll() } })) { _ in
+        .modalCover(item: Binding(get: { nav.modals.first }, set: { v in if v == nil, !nav.modals.isEmpty { nav.modals.removeAll() } })) { _ in
             ModalLevel(level: 0)
         }
         .onAppear { nav.split = true }
         .onDisappear { nav.split = false }
+    }
+}
+
+extension View {
+    /// Forms: full screen on iPhone, a centred card (form sheet) on iPad.
+    @ViewBuilder
+    func modalCover<Item: Identifiable, V: View>(item: Binding<Item?>, @ViewBuilder content: @escaping (Item) -> V) -> some View {
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            sheet(item: item) { it in
+                Group {
+                    if #available(iOS 18.0, *) {
+                        content(it).presentationSizing(.form)
+                    } else {
+                        content(it)
+                    }
+                }
+                .interactiveDismissDisabled()
+            }
+        } else {
+            fullScreenCover(item: item, content: content)
+        }
     }
 }
 
@@ -167,7 +188,7 @@ private struct ModalLevel: View {
                 nav.modals[level].root.navigationDestination(for: Screen.self) { $0.view }
             }
             .environment(\.layoutDirection, .rightToLeft)
-            .fullScreenCover(item: Binding(get: { nav.modals.indices.contains(level + 1) ? nav.modals[level + 1] : nil },
+            .modalCover(item: Binding(get: { nav.modals.indices.contains(level + 1) ? nav.modals[level + 1] : nil },
                                            set: { v in if v == nil, nav.modals.count > level + 1 { nav.modals.removeSubrange((level + 1)...) } })) { _ in
                 ModalLevel(level: level + 1)
             }

@@ -74,7 +74,7 @@ struct OrderDetailPage: View {
     // MARK: - Page
 
     private func page(_ o: Order) -> some View {
-        GHPage(o.invoiceNo, onRefresh: { await Store.shared.refresh() }, trailing: {
+        GHPage(o.invoiceNo, onRefresh: { await Store.shared.refresh() }, wide: true, trailing: {
             if busy {
                 ProgressView()
             } else {
@@ -89,18 +89,21 @@ struct OrderDetailPage: View {
             }
             markAllBar(o)
             quickBar(o)
-            itemsSection(o)
-            shippedSection(o)
-            if let g = o.gift {
-                ODGiftSection(order: o, gift: g)
-            }
-            deliverySection(o)
-            eventsSection(o)
-            paymentsSection(o)
-            contractsSection(o)
-            privateSection(o)
-            if Api.shared.access.full {
-                activitySection(o)
+            PadColumns {
+                itemsSection(o)
+                shippedSection(o)
+                if let g = o.gift {
+                    ODGiftSection(order: o, gift: g)
+                }
+                deliverySection(o)
+                eventsSection(o)
+            } side: {
+                paymentsSection(o)
+                contractsSection(o)
+                privateSection(o)
+                if Api.shared.access.full {
+                    activitySection(o)
+                }
             }
         }
     }
@@ -110,6 +113,7 @@ struct OrderDetailPage: View {
             SecondaryButton("الفاتورة", icon: "doc.richtext", action: odEnabled(!busy) { Task { await sharePdf(o) } })
             PrimaryButton("واتساب", icon: "bubble.left.fill", action: { Task { await pickMessage(o) } })
         }
+        .frame(maxWidth: 620)
     }
 
     // MARK: summary card

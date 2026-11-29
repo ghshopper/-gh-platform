@@ -34,7 +34,7 @@ private func change(_ cur: Double, _ prev: Double) -> Double? {
 }
 
 /// White card with the soft GH shadow.
-private struct PadCard<Content: View>: View {
+struct PadCard<Content: View>: View {
     var padding: CGFloat = 18
     @ViewBuilder var content: () -> Content
     var body: some View {
@@ -47,7 +47,7 @@ private struct PadCard<Content: View>: View {
 }
 
 /// Small "+12٪" pill (green up, red down), flat.
-private struct TrendPill: View {
+struct TrendPill: View {
     let pct: Double?
     var onDark = false
     var body: some View {
@@ -524,5 +524,334 @@ struct PadOrders: View {
     private func newOrder() async {
         let id: String? = await Nav.shared.presentForResult { done in OrderFormPage(done: done) }
         if let id { pushPage(OrderDetailPage(orderId: id)) }
+    }
+}
+
+
+// MARK: - Shared header
+
+/// Page title with actions on the other side.
+struct PadHeader<Actions: View>: View {
+    let title: String
+    var subtitle: String? = nil
+    @ViewBuilder var actions: () -> Actions
+    var body: some View {
+        HStack(alignment: .center, spacing: 10) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title).font(.gh(30, .bold)).foregroundStyle(GH.label)
+                if let subtitle { Text(subtitle).font(.gh(14)).foregroundStyle(GH.secondary) }
+            }
+            Spacer()
+            actions()
+        }
+    }
+}
+
+/// Flat maroon pill button.
+struct PadPrimary: View {
+    let title: String
+    var icon = "plus"
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            Label(title, systemImage: icon).font(.gh(14, .semibold)).foregroundStyle(.white)
+                .padding(.horizontal, 18).frame(height: 40).background(Capsule().fill(GH.burgundy))
+        }.buttonStyle(.plain)
+    }
+}
+
+/// Search field in a white capsule.
+struct PadSearch: View {
+    let placeholder: String
+    @Binding var text: String
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass").foregroundStyle(GH.secondary)
+            TextField(placeholder, text: $text).font(.gh(14))
+            if !text.isEmpty { Button { text = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(GH.tertiary) }.buttonStyle(.plain) }
+        }
+        .padding(.horizontal, 14).frame(height: 42).frame(maxWidth: 380)
+        .background(Capsule().fill(GH.card))
+    }
+}
+
+/// Small stat card (title, big number, note); maroon when selected.
+struct PadStat: View {
+    let title: String
+    let value: String
+    var note: String? = nil
+    var dot: Color = GH.gold
+    var on = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                Circle().fill(on ? GH.goldLight : dot).frame(width: 8, height: 8)
+                Text(title).font(.gh(13.5, .medium)).foregroundStyle(on ? GH.goldLight : GH.secondary).lineLimit(1)
+                Spacer(minLength: 0)
+            }
+            Text(value).font(.gh(28, .bold)).monospacedDigit().foregroundStyle(on ? .white : GH.label).lineLimit(1).minimumScaleFactor(0.5)
+            if let note { Text(note).font(.gh(12)).foregroundStyle(on ? .white.opacity(0.7) : GH.tertiary).lineLimit(1) }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(on ? GH.burgundyDeep : GH.card))
+        .shadow(color: GH.shadowColor, radius: 12, y: 5)
+    }
+}
+
+func padTier(_ c: Customer) -> (name: String, color: Color) {
+    let t = (c.loyaltyTier ?? "").lowercased()
+    if t == "black" || t == "أسود" || (t.isEmpty && c.loyaltyPoints >= 50000) { return ("أسود", Color(hex: 0xFF111111)) }
+    if t == "burgundy" || t == "عنابي" || (t.isEmpty && c.loyaltyPoints >= 20000) { return ("عنابي", GH.burgundyDeep) }
+    return ("بيج", Color(hex: 0xFFC9B79A))
+}
+
+// MARK: - Customers
+
+@MainActor
+struct PadCustomers: View {
+    enum Filter: String, CaseIterable { case all = "كل العملاء", owing = "عليهم مبالغ", new = "جدد هالشهر", vip = "عنابي وأسود" }
+    @ObservedObject private var store = Store.shared
+    @State private var filter: Filter = .all
+    @State private var query = ""
+    @State private var limit = 60
+
+    var body: some View {
+        let month = Calendar.current.dateInterval(of: .month, for: Date())!
+        let rows: [(c: Customer, orders: [Order], spent: Double, owed: Double, last: Date?)] = store.customers.map { c in
+            let os = store.ordersOf(c.id)
+            return (c, os, os.reduce(0) { $0 + $1.netSales }, os.reduce(0) { $0 + max(0, $1.remaining) }, os.compactMap(\.createdAt).max())
+        }
+        let isNew: (Order) -> Bool = { month.contains($0.createdAt ?? .distantPast) }
+        let firstOrderThisMonth = rows.filter { r in !r.orders.isEmpty && r.orders.allSatisfy(isNew) }
+        let q = normalizeDigits(query).lowercased()
+        let list = rows
+            .filter { r in
+                switch filter {
+                case .all: return true
+                case .owing: return r.owed > 0.0005
+                case .new: return !r.orders.isEmpty && r.orders.allSatisfy(isNew)
+                case .vip: return padTier(r.c).name != "بيج"
+                }
+            }
+            .filter { q.isEmpty || ($0.c.name + " " + ($0.c.phone ?? "") + " " + ($0.c.city ?? "")).lowercased().contains(q) }
+            .sorted { ($0.last ?? .distantPast) > ($1.last ?? .distantPast) }
+
+        GeometryReader { g in
+            let narrow = g.size.width < 980
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    PadHeader(title: "العملاء", subtitle: "\(store.customers.count) عميل") {
+                        PadPrimary(title: "عميل جديد", icon: "person.badge.plus") { presentForm(CustomerFormPage()) }
+                    }
+                    HStack(spacing: 14) {
+                        stat(.all, value: "\(rows.count)", note: "اشتروا \(omr(rows.reduce(0) { $0 + $1.spent }))")
+                        stat(.owing, value: "\(rows.filter { $0.owed > 0.0005 }.count)", note: omr(rows.reduce(0) { $0 + $1.owed }), dot: GH.red)
+                        stat(.new, value: "\(firstOrderThisMonth.count)", note: "أول طلب لهم هالشهر", dot: GH.green)
+                        stat(.vip, value: "\(rows.filter { padTier($0.c).name != "بيج" }.count)", note: "فئة عنابي وأسود", dot: GH.burgundy)
+                    }
+                    .frame(height: 118)
+                    HStack(spacing: 10) {
+                        PadSearch(placeholder: "بحث بالاسم أو الرقم أو المنطقة", text: $query)
+                        Text("\(list.count) عميل").font(.gh(13)).foregroundStyle(GH.secondary)
+                        Spacer()
+                    }
+                    PadCard(padding: 0) {
+                        VStack(spacing: 0) {
+                            HStack(spacing: 12) {
+                                h("العميل").frame(minWidth: 160, maxWidth: .infinity, alignment: .leading)
+                                if !narrow { h("المنطقة").frame(width: 110, alignment: .leading) }
+                                h("الطلبات").frame(width: 70, alignment: .leading)
+                                h("اشترى").frame(width: 110, alignment: .leading)
+                                h("عليه").frame(width: 100, alignment: .leading)
+                                if !narrow { h("آخر طلب").frame(width: 90, alignment: .leading) }
+                                h("الفئة").frame(width: 70, alignment: .leading)
+                            }
+                            .padding(.horizontal, 18).padding(.vertical, 12).background(GH.panel.opacity(0.6))
+                            ForEach(list.prefix(limit), id: \.c.id) { r in
+                                Rectangle().fill(GH.separator).frame(height: 0.5)
+                                Button { pushPage(CustomerDetailPage(customerId: r.c.id)) } label: { row(r, narrow: narrow) }.buttonStyle(.plain)
+                            }
+                            if list.isEmpty { Text("ما في عملاء").font(.gh(14)).foregroundStyle(GH.secondary).padding(30) }
+                            if list.count > limit {
+                                Rectangle().fill(GH.separator).frame(height: 0.5)
+                                Button("عرض المزيد (\(list.count - limit))") { limit += 60 }.font(.gh(14, .medium)).foregroundStyle(GH.burgundy).padding(14)
+                            }
+                        }
+                    }
+                }
+                .padding(24)
+            }
+            .refreshable { await store.refresh() }
+        }
+        .background(GH.bg.ignoresSafeArea())
+        .toolbar(.hidden, for: .navigationBar)
+    }
+
+    private func stat(_ f: Filter, value: String, note: String, dot: Color = GH.gold) -> some View {
+        Button { filter = filter == f ? .all : f } label: {
+            PadStat(title: f.rawValue, value: value, note: note, dot: dot, on: filter == f && f != .all)
+        }.buttonStyle(.plain)
+    }
+
+    private func h(_ t: String) -> some View { Text(t).font(.gh(12, .medium)).foregroundStyle(GH.secondary).lineLimit(1) }
+
+    private func row(_ r: (c: Customer, orders: [Order], spent: Double, owed: Double, last: Date?), narrow: Bool) -> some View {
+        let tier = padTier(r.c)
+        return HStack(spacing: 12) {
+            HStack(spacing: 10) {
+                Avatar(r.c.name, size: 34)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(r.c.name).font(.gh(14, .semibold)).foregroundStyle(GH.label).lineLimit(1)
+                    Text(r.c.phone ?? "—").font(.gh(11.5)).foregroundStyle(GH.tertiary).lineLimit(1)
+                }
+            }
+            .frame(minWidth: 160, maxWidth: .infinity, alignment: .leading)
+            if !narrow { Text(r.c.city ?? "—").font(.gh(13)).foregroundStyle(GH.secondary).lineLimit(1).frame(width: 110, alignment: .leading) }
+            Text("\(r.orders.count)").font(.gh(13.5, .semibold)).foregroundStyle(GH.label).frame(width: 70, alignment: .leading)
+            Text(omr(r.spent)).font(.gh(13, .semibold)).monospacedDigit().foregroundStyle(GH.label).lineLimit(1).minimumScaleFactor(0.7).frame(width: 110, alignment: .leading)
+            Text(r.owed > 0.0005 ? omr(r.owed) : "—").font(.gh(12.5, .medium)).foregroundStyle(r.owed > 0.0005 ? GH.red : GH.tertiary)
+                .lineLimit(1).minimumScaleFactor(0.7).frame(width: 100, alignment: .leading)
+            if !narrow { Text(dateStr(r.last)).font(.gh(12.5)).foregroundStyle(GH.secondary).frame(width: 90, alignment: .leading) }
+            HStack(spacing: 5) {
+                Circle().fill(tier.color).frame(width: 9, height: 9).overlay(Circle().stroke(GH.border, lineWidth: 0.5))
+                Text(tier.name).font(.gh(12, .medium)).foregroundStyle(GH.label)
+            }
+            .frame(width: 70, alignment: .leading)
+        }
+        .padding(.horizontal, 18).padding(.vertical, 10)
+        .contentShape(Rectangle())
+    }
+}
+
+// MARK: - Trips
+
+@MainActor
+struct PadTrips: View {
+    @ObservedObject private var store = Store.shared
+
+    private struct Row: Identifiable {
+        let trip: Trip
+        let orders: Int, toBuy: Int, pieces: Int
+        let sales: Double, cost: Double, spent: Double
+        var id: String { trip.id }
+        var profit: Double { sales - cost - spent }
+        var bought: Double { pieces == 0 ? 0 : Double(pieces - toBuy) / Double(pieces) }
+    }
+
+    var body: some View {
+        let rows: [Row] = store.trips.map { t in
+            let os = store.ordersOfTrip(t.id)
+            let items = os.flatMap(\.activeItems)
+            return Row(trip: t, orders: os.count, toBuy: items.filter { $0.status == .requested }.count, pieces: items.count,
+                       sales: os.reduce(0) { $0 + $1.netSales }, cost: os.reduce(0) { $0 + $1.costOmr },
+                       spent: store.expensesOf(t.id).reduce(0) { $0 + $1.omr })
+        }
+        let current = rows.first { r in
+            let now = Date()
+            return (r.trip.startsOn ?? .distantFuture) <= now.addingTimeInterval(86400 * 7) && (r.trip.endsOn ?? r.trip.startsOn ?? .distantPast) >= now.addingTimeInterval(-86400 * 3)
+        } ?? rows.first
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                PadHeader(title: "الرحلات", subtitle: "\(rows.count) رحلة") {
+                    PadPrimary(title: "رحلة جديدة") {
+                        Task {
+                            let id: String? = await Nav.shared.presentForResult { (done: @escaping (String?) -> Void) in TripFormPage(done: done) }
+                            if let id, !id.isEmpty { pushPage(TripDetailPage(tripId: id)) }
+                        }
+                    }
+                }
+                HStack(spacing: 14) {
+                    PadStat(title: "قطع باقي تنشرى", value: "\(rows.reduce(0) { $0 + $1.toBuy })", note: "في كل الرحلات", dot: GH.blue)
+                    PadStat(title: "مبيعات الرحلات", value: omr(rows.reduce(0) { $0 + $1.sales }), dot: GH.gold)
+                    PadStat(title: "المصاريف", value: omr(rows.reduce(0) { $0 + $1.spent }), note: "طيران، فندق، مواصلات", dot: GH.red)
+                    PadStat(title: "صافي الربح", value: omr(rows.reduce(0) { $0 + $1.profit }), dot: GH.green)
+                }
+                .frame(height: 118)
+                if let c = current { hero(c) }
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 16)], spacing: 16) {
+                    ForEach(rows.filter { $0.id != current?.id }) { r in card(r) }
+                }
+                if rows.isEmpty {
+                    PadCard { Text("ما في رحلات. سوّ رحلة واربط فيها الطلبات، وتطلع لك قائمة التسوّق وربح الرحلة.").font(.gh(14)).foregroundStyle(GH.secondary) }
+                }
+            }
+            .padding(24)
+        }
+        .refreshable { await store.refresh() }
+        .background(GH.bg.ignoresSafeArea())
+        .toolbar(.hidden, for: .navigationBar)
+    }
+
+    private func dates(_ t: Trip) -> String {
+        [t.destination, t.startsOn.map { dateStr($0) }].compactMap { $0 }.joined(separator: " · ")
+    }
+
+    /// The trip happening now (or the latest), big and maroon.
+    private func hero(_ r: Row) -> some View {
+        Button { pushPage(TripDetailPage(tripId: r.trip.id)) } label: {
+            HStack(alignment: .center, spacing: 24) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("الرحلة الحالية").font(.gh(13, .medium)).foregroundStyle(GH.goldLight)
+                    Text(r.trip.name).font(.gh(28, .bold)).foregroundStyle(.white)
+                    Text(dates(r.trip)).font(.gh(14)).foregroundStyle(.white.opacity(0.7))
+                    ProgressView(value: r.bought).tint(GH.goldLight).frame(maxWidth: 320).padding(.top, 6)
+                    Text("انشرى \(r.pieces - r.toBuy) من \(r.pieces) قطعة").font(.gh(12.5)).foregroundStyle(.white.opacity(0.7))
+                }
+                Spacer()
+                heroStat("الطلبات", "\(r.orders)")
+                heroStat("باقي تنشرى", "\(r.toBuy)")
+                heroStat("المبيعات", omr(r.sales))
+                heroStat("الربح", omr(r.profit))
+            }
+            .padding(24)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(GH.burgundyDeep))
+            .shadow(color: GH.shadowColor, radius: 14, y: 6)
+        }.buttonStyle(.plain)
+    }
+
+    private func heroStat(_ t: String, _ v: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(t).font(.gh(12.5)).foregroundStyle(GH.goldLight)
+            Text(v).font(.gh(20, .bold)).monospacedDigit().foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.5)
+        }
+        .frame(minWidth: 80, alignment: .leading)
+    }
+
+    private func card(_ r: Row) -> some View {
+        Button { pushPage(TripDetailPage(tripId: r.trip.id)) } label: {
+            PadCard {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack {
+                        Image(systemName: "airplane").font(.system(size: 15, weight: .semibold)).foregroundStyle(GH.burgundy)
+                            .frame(width: 36, height: 36).background(Circle().fill(GH.burgundy.opacity(0.09)))
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(r.trip.name).font(.gh(16, .semibold)).foregroundStyle(GH.label).lineLimit(1)
+                            Text(dates(r.trip)).font(.gh(12)).foregroundStyle(GH.secondary).lineLimit(1)
+                        }
+                        Spacer()
+                        if r.toBuy > 0 {
+                            Text("\(r.toBuy) للشراء").font(.gh(11.5, .medium)).foregroundStyle(GH.blue)
+                                .padding(.horizontal, 8).padding(.vertical, 3).background(Capsule().fill(GH.blue.opacity(0.1)))
+                        }
+                    }
+                    ProgressView(value: r.bought).tint(GH.burgundy)
+                    HStack {
+                        mini("الطلبات", "\(r.orders)")
+                        mini("المبيعات", omr(r.sales))
+                        mini("الربح", omr(r.profit), color: r.profit < 0 ? GH.red : GH.green)
+                    }
+                }
+            }
+        }.buttonStyle(.plain)
+    }
+
+    private func mini(_ t: String, _ v: String, color: Color = GH.label) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(t).font(.gh(11.5)).foregroundStyle(GH.secondary)
+            Text(v).font(.gh(14, .semibold)).monospacedDigit().foregroundStyle(color).lineLimit(1).minimumScaleFactor(0.6)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
