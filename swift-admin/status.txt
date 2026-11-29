@@ -1,1 +1,1 @@
-cancelled f84105be0a29b2e762e490e87916df11f6762728 swift-admin 121
+success f84105be0a29b2e762e490e87916df11f6762728 swift-admin-release 122
