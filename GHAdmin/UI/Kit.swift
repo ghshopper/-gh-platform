@@ -697,14 +697,17 @@ struct RemoteImage: View {
 /// iPad: two columns side by side (main and side); iPhone: one after the other.
 struct PadColumns<Main: View, Side: View>: View {
     @Environment(\.horizontalSizeClass) private var size
-    var sideWidth: CGFloat = 420
+    /// nil: both columns share the width equally.
+    var sideWidth: CGFloat? = 420
     @ViewBuilder var main: () -> Main
     @ViewBuilder var side: () -> Side
     var body: some View {
         if size == .regular {
             HStack(alignment: .top, spacing: 0) {
                 VStack(alignment: .leading, spacing: 0) { main() }.frame(maxWidth: .infinity)
-                VStack(alignment: .leading, spacing: 0) { side() }.frame(width: sideWidth)
+                VStack(alignment: .leading, spacing: 0) { side() }
+                    .frame(width: sideWidth)
+                    .frame(maxWidth: sideWidth == nil ? .infinity : nil)
             }
         } else {
             main()

@@ -25,7 +25,7 @@ struct MorePage: View {
 
     var body: some View {
         GHPage("المزيد", wide: true) {
-            PadColumns(sideWidth: 520) {
+            PadColumns(sideWidth: nil) {
                 storeSection
                 growthSection
                 customersSection
