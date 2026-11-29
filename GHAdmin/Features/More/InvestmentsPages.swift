@@ -702,7 +702,7 @@ fileprivate struct InvInvestorForm: View {
         }) {
             GHSection {
                 FieldRow("الاسم", text: $name)
-                FieldRow("الجوال", text: $phone, keyboard: .phone, ltr: true)
+                PhoneRow(phone: $phone)
                 FieldRow("الربح الشهري", text: $pct, keyboard: .decimal, suffix: "%")
             }
             GHSection("أول مبلغ") {

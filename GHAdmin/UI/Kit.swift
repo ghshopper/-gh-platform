@@ -542,6 +542,69 @@ struct FieldRow: View {
     }
 }
 
+/// Phone row with a Gulf country menu. Writes the server value into `phone`:
+/// 8 digits for Oman, "+CC …" for the other Gulf countries.
+struct PhoneRow: View {
+    let label: String
+    @Binding var phone: String
+    var placeholder: String?
+    @State private var country: GulfCountry
+    @State private var local: String
+
+    init(_ label: String = "الجوال", phone: Binding<String>, placeholder: String? = nil) {
+        self.label = label; self._phone = phone; self.placeholder = placeholder
+        let (c, l) = GulfCountry.split(phone.wrappedValue)
+        _country = State(initialValue: c)
+        _local = State(initialValue: l)
+    }
+
+    private var hint: String {
+        placeholder ?? String(country.starts.first ?? "9") + String(repeating: "X", count: country.length - 1)
+    }
+
+    private var bad: Bool {
+        !country.clean(local).isEmpty && country.clean(local).count >= country.length && !country.isValid(local)
+    }
+
+    var body: some View {
+        HStack(spacing: 0) {
+            Text(label).font(.gh(16)).foregroundStyle(GH.label).frame(width: 112, alignment: .leading)
+            HStack(spacing: 8) {
+                Menu {
+                    ForEach(GulfCountry.all) { c in
+                        Button { country = c } label: { Text("\(c.name)  +\(c.code)") }
+                    }
+                } label: {
+                    HStack(spacing: 3) {
+                        Text("+\(country.code)").font(.gh(15, .medium)).foregroundStyle(GH.label)
+                        Image(systemName: "chevron.down").font(.system(size: 10, weight: .semibold)).foregroundStyle(GH.secondary)
+                    }
+                    .padding(.horizontal, 9).padding(.vertical, 6)
+                    .background(GH.panel, in: RoundedRectangle(cornerRadius: 8))
+                }
+                TextField("", text: $local, prompt: Text(hint).foregroundStyle(GH.tertiary))
+                    .font(.gh(16)).foregroundStyle(bad ? GH.red : GH.label)
+                    .keyboardType(.phonePad)
+                    .autocorrectionDisabled()
+                    .multilineTextAlignment(.leading)
+            }
+            .environment(\.layoutDirection, .leftToRight)
+            .padding(.vertical, 8)
+        }
+        .padding(.leading, 16).padding(.trailing, 12).padding(.vertical, 4)
+        .onChange(of: local) { _, v in
+            // A pasted number with its code picks the country by itself.
+            let d = normalizeDigits(v).filter { $0.isNumber && $0.isASCII }
+            if v.contains("+") || d.hasPrefix("00") || d.count > country.length + 1 {
+                let (c, l) = GulfCountry.split(v)
+                if c != country || l != v { country = c; local = l; return }
+            }
+            phone = country.compose(local)
+        }
+        .onChange(of: country) { _, c in phone = c.compose(local) }
+    }
+}
+
 /// Money / number input row (accepts Arabic digits through parseAmount).
 struct AmountRow: View {
     let label: String

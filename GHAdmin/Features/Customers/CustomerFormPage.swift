@@ -42,6 +42,13 @@ struct CustomerFormPage: View {
             toast("اكتب الاسم", error: true)
             return
         }
+        if !phone.isEmpty && phone != (customer?.phone ?? "") {
+            let (c, local) = GulfCountry.split(phone)
+            if !c.isValid(local) {
+                toast("رقم \(c.name) لازم يكون \(c.length) أرقام", error: true)
+                return
+            }
+        }
         saving = true
         let id = customer?.id
         let p = clean(phone), ci = clean(city), a = clean(address), no = clean(notes)
@@ -83,7 +90,7 @@ struct CustomerFormPage: View {
         GHSection {
             Segments(value: $male, options: [(false, "عميلة"), (true, "عميل")])
             FieldRow("الاسم", text: $name, autofocus: customer == nil)
-            FieldRow("الجوال", text: $phone, placeholder: "9XXXXXXX", keyboard: .phone, ltr: true)
+            PhoneRow(phone: $phone)
             FieldRow("المنطقة", text: $city, placeholder: "اختياري")
             FieldRow("العنوان", text: $address, placeholder: "للمندوب: الحي، السكة، المنزل أو رابط الموقع")
         }

@@ -703,7 +703,7 @@ struct PadCustomers: View {
                 Avatar(r.c.name, size: 34)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(r.c.name).font(.gh(14, .semibold)).foregroundStyle(GH.label).lineLimit(1)
-                    Text(r.c.phone ?? "—").font(.gh(11.5)).foregroundStyle(GH.tertiary).lineLimit(1)
+                    Text(prettyPhone(r.c.phone) ?? "—").font(.gh(11.5)).foregroundStyle(GH.tertiary).lineLimit(1)
                 }
             }
             .frame(minWidth: 160, maxWidth: .infinity, alignment: .leading)

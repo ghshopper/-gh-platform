@@ -41,7 +41,7 @@ struct GiftEditPage: View {
     @ViewBuilder private var giftFields: some View {
         GHSection("المستلم") {
             FieldRow("الاسم", text: $to, placeholder: "نورة")
-            FieldRow("الرقم", text: $phone, placeholder: "9xxxxxxx", keyboard: .phone, ltr: true)
+            PhoneRow("الرقم", phone: $phone)
         }
         GHSection("رسالة الإهداء", footer: "تنطبع على كرت الإهداء.") {
             NotesRow(text: $message, placeholder: "كل عام وأنتِ بخير…")

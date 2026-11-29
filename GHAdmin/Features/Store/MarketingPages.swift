@@ -1141,7 +1141,7 @@ fileprivate struct MktGiftIssueForm: View {
             }
             GHSection("المستلم") {
                 FieldRow("الاسم", text: $name)
-                FieldRow("الجوال", text: $phone, placeholder: "9XXXXXXX", keyboard: .phone, ltr: true)
+                PhoneRow(phone: $phone)
                 FieldRow("الإيميل", text: $email, placeholder: "اختياري", keyboard: .email, ltr: true)
             }
             GHSection("الرسالة") {

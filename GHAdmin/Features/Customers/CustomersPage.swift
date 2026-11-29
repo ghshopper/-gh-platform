@@ -125,7 +125,7 @@ fileprivate struct CustomerListRow: View {
     private var subtitle: String {
         let orders = store.ordersOf(customer.id)
         var parts: [String] = []
-        if let p = customer.phone { parts.append(p) }
+        if let p = prettyPhone(customer.phone) { parts.append(p) }
         parts.append("\(orders.count) طلب")
         return parts.joined(separator: " · ")
     }
@@ -330,7 +330,7 @@ fileprivate struct CustomerInfoSection: View {
     var body: some View {
         GHSection {
             if let phone = customer.phone {
-                Tile("واتساب", value: phone, action: {
+                Tile("واتساب", value: prettyPhone(phone) ?? phone, action: {
                     if let p = waPhone(phone) { openURL("https://wa.me/\(p)") }
                 }, leading: { IconBox("bubble.left.fill", color: Color(hex: 0xFF25D366)) })
                 Tile("اتصال", action: { callPhone(phone) },
@@ -531,7 +531,7 @@ struct CustomerPickerPage: View {
         let rows = list
         return GHSection {
             ForEach(rows) { c in
-                Tile(c.name, subtitle: c.phone, action: { finish(c) },
+                Tile(c.name, subtitle: prettyPhone(c.phone), action: { finish(c) },
                      leading: { Avatar(c.name, size: 32) })
             }
         }
