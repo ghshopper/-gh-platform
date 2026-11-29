@@ -1,7 +1,9 @@
 today
-more
 orders
+customers
+trips
+more
+order
+neworder
+customer
 dark:orders
-coupons
-insights
-badges
