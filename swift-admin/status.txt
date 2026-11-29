@@ -1,1 +1,1 @@
-success b841580a1a7bbca89a11c8932598e6425600123b swift-admin 118
+success 6ceb674a7ef15aa2da8d1a40eb3d5a0f18ae2b67 swift-admin-release 120
