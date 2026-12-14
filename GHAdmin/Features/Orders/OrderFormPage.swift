@@ -14,6 +14,25 @@ fileprivate final class OrderItemDraft: ObservableObject, Identifiable {
     /// Picked from the instant-delivery stock (the store product).
     @Published var productId: Int?
     let price = PriceDraft()
+    /// The buying plan (from the assistant): where and roughly for how much.
+    @Published var planPlace: PurchasePlace?
+    @Published var planStore: String?
+    @Published var estCost: Double?
+    @Published var estCurrency: String?
+
+    var hasPlan: Bool { planPlace != nil || planStore != nil || estCost != nil }
+
+    var planText: String {
+        var parts: [String] = []
+        if let p = planPlace { parts.append(p.label) }
+        if let s = planStore { parts.append(s) }
+        if let c = estCost {
+            let cur = estCurrency ?? "EUR"
+            let sym = cur == "EUR" ? "€" : cur == "AED" ? "د.إ" : cur
+            parts.append(c == c.rounded() ? "\(Int(c)) \(sym)" : String(format: "%.2f %@", c, sym))
+        }
+        return parts.joined(separator: " · ")
+    }
 }
 
 /// The pieces of the form; re-renders when any piece's price changes (for the totals).
@@ -49,6 +68,35 @@ fileprivate final class OrderItemsDraft: ObservableObject {
         return m
     }
 
+    /// Pieces from the assistant: replace the empty ones, keep what was typed.
+    func apply(_ pieces: [AssistantDraft.Piece]) {
+        for d in items where d.productId == nil && d.name.trimmingCharacters(in: .whitespaces).isEmpty
+            && d.brand.trimmingCharacters(in: .whitespaces).isEmpty { remove(d) }
+        for p in pieces {
+            add()
+            guard let d = items.last else { continue }
+            d.brand = p.brand ?? ""
+            d.name = p.name
+            d.details = p.details ?? ""
+            if let v = p.sellPrice {
+                if p.sellCurrency == "OMR" {
+                    d.price.currency = "OMR"
+                    d.price.omrText = v == v.rounded() ? String(Int(v)) : String(format: "%.3f", v)
+                } else {
+                    d.price.currency = p.sellCurrency
+                    d.price.foreign = v == v.rounded() ? String(Int(v)) : String(format: "%.2f", v)
+                    d.price.recompute()
+                }
+            }
+            d.planPlace = p.planPlace
+            d.planStore = p.planStore
+            d.estCost = p.estCost
+            d.estCurrency = p.estCurrency
+        }
+        if items.isEmpty { add() }
+        objectWillChange.send()
+    }
+
     func remove(_ d: OrderItemDraft) {
         subs[d.id] = nil
         items.removeAll { $0.id == d.id }
@@ -72,6 +120,21 @@ fileprivate struct OrderItemRows: View {
         FieldRow("القطعة", text: $item.name, placeholder: "Love Bracelet")
         FieldRow("التفاصيل", text: $item.details, placeholder: "المقاس، اللون…")
         PriceRows(draft: item.price)
+        if item.hasPlan {
+            HStack(spacing: 8) {
+                IconBox("cart", color: GH.gold)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("خطة الشراء").font(.gh(12)).foregroundStyle(GH.secondary)
+                    Text(item.planText).font(.gh(15)).foregroundStyle(GH.label)
+                }
+                Spacer()
+                Button {
+                    item.planPlace = nil; item.planStore = nil; item.estCost = nil; item.estCurrency = nil
+                } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(GH.tertiary) }
+                .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 16).padding(.vertical, 10)
+        }
     }
 }
 
@@ -79,6 +142,7 @@ fileprivate struct OrderItemRows: View {
 struct OrderFormPage: View {
     var customer: Customer?
     var tripId: String?
+    var assistant = false
     var done: ((String?) -> Void)?
 
     @Environment(\.dismiss) private var dismiss
@@ -96,10 +160,16 @@ struct OrderFormPage: View {
     @State private var started = false
     @State private var instantPicker = false
     @State private var clientName = ""
+    @State private var showAssistant = false
+    @State private var aiSummary: String?
+    @State private var aiMissing: [String] = []
+    /// A customer the assistant heard who isn't saved yet: created on save.
+    @State private var newCustomer: (name: String, phone: String?)?
 
-    init(customer: Customer? = nil, tripId: String? = nil, done: ((String?) -> Void)? = nil) {
+    init(customer: Customer? = nil, tripId: String? = nil, assistant: Bool = false, done: ((String?) -> Void)? = nil) {
         self.customer = customer
         self.tripId = tripId
+        self.assistant = assistant
         self.done = done
         _chosenCustomer = State(initialValue: customer)
         _chosenTrip = State(initialValue: tripId)
@@ -109,6 +179,7 @@ struct OrderFormPage: View {
         GHPage("طلب جديد",
                trailing: { saveButton },
                leading: { NavButton("إلغاء") { cancel() } }) {
+            assistantSection
             pickersSection
             itemSections
             addItemButton
@@ -119,6 +190,9 @@ struct OrderFormPage: View {
         .onAppear { start() }
         .sheet(isPresented: $instantPicker) {
             InstantPickerSheet(taken: draft.takenInstant) { p in draft.addInstant(p) }
+        }
+        .sheet(isPresented: $showAssistant) {
+            AssistantSheet { d in apply(d) }
         }
     }
 
@@ -133,9 +207,38 @@ struct OrderFormPage: View {
         }
     }
 
+    @ViewBuilder
+    private var assistantSection: some View {
+        if let aiSummary {
+            GHSection("فهمت", footer: "راجع الطلب قبل الحفظ.") {
+                Text(aiSummary).font(.gh(15)).foregroundStyle(GH.label)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 16).padding(.vertical, 12)
+                ForEach(aiMissing, id: \.self) { m in
+                    HStack(alignment: .top, spacing: 8) {
+                        Image(systemName: "exclamationmark.circle.fill").foregroundStyle(GH.amber).font(.system(size: 14))
+                        Text(m).font(.gh(14)).foregroundStyle(GH.secondary)
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.horizontal, 16).padding(.bottom, 10)
+                }
+            }
+        } else {
+            Pad(top: 4) {
+                SecondaryButton("اكتب أو قول الطلب للمساعد", icon: "sparkles") { showAssistant = true }
+            }
+        }
+    }
+
+    private var customerLabel: String? {
+        if let c = chosenCustomer { return c.name }
+        if let n = newCustomer { return "جديد: \(n.name)" }
+        return nil
+    }
+
     private var pickersSection: some View {
         GHSection {
-            PickerRow("العميل", value: chosenCustomer?.name, placeholder: "اختر") { pickCustomer() }
+            PickerRow("العميل", value: customerLabel, placeholder: "اختر") { pickCustomer() }
             PickerRow("الرحلة", value: store.trip(chosenTrip)?.name, placeholder: "بدون رحلة") { pickTrip() }
             if chosenCustomer?.isPartner == true {
                 FieldRow("عميل الشريك", text: $clientName, placeholder: "اسم عميلها (اختياري)")
@@ -210,6 +313,7 @@ struct OrderFormPage: View {
         started = true
         delivery = feeText(store.settings.deliveryHomeFee)
         if tripId == nil { chosenTrip = store.trips.first?.id }
+        if assistant { DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { showAssistant = true } }
     }
 
     private func feeText(_ v: Double) -> String {
@@ -224,7 +328,39 @@ struct OrderFormPage: View {
     private func pickCustomer() {
         Task { @MainActor in
             let c: Customer? = await Nav.shared.pushForResult { done in CustomerPickerPage(done: done) }
-            if let c { chosenCustomer = c }
+            if let c { chosenCustomer = c; newCustomer = nil }
+        }
+    }
+
+    /// Fills the form from the assistant's draft (nothing is saved yet).
+    private func apply(_ d: AssistantDraft) {
+        aiSummary = d.summary ?? "عبّيت الطلب"
+        aiMissing = d.missing
+        if !d.items.isEmpty { draft.apply(d.items) }
+        if let t = d.tripId { chosenTrip = t }
+        if let m = d.deliveryMethod { chooseDelivery(m) }
+        if let v = d.deposit { deposit = feeText(v) }
+        if let m = d.depositMethod { method = m }
+        if let n = d.notes, !n.isEmpty { notes = notes.isEmpty ? n : notes + "\n" + n }
+        if chosenCustomer != nil && customer != nil { return }   // opened from a customer's page
+        if let m = d.match {
+            chosenCustomer = store.customer(m.id) ?? store.customers.first { $0.id == m.id }
+            if chosenCustomer != nil { newCustomer = nil; return }
+        }
+        let heard = d.customerName.map { (name: $0, phone: d.customerPhone) }
+        if d.candidates.isEmpty {
+            if let heard { newCustomer = heard; chosenCustomer = nil }
+            return
+        }
+        Task { @MainActor in
+            var actions = d.candidates.map { p in
+                SheetAction(p.phone.map { "\(p.name) · \(prettyPhone($0) ?? $0)" } ?? p.name, p.id)
+            }
+            if let heard { actions.append(SheetAction("عميل جديد: \(heard.name)", "__new")) }
+            let pick: String? = await pickAction(title: "أي عميل؟", actions: actions)
+            if pick == "__new" { newCustomer = heard; chosenCustomer = nil }
+            else if let pick, let c = store.customer(pick) { chosenCustomer = c; newCustomer = nil }
+            else if let heard { newCustomer = heard }
         }
     }
 
@@ -265,12 +401,36 @@ struct OrderFormPage: View {
             ]
             for (k, v) in d.price.fields { m[k] = v }
             if let pid = d.productId { m["product_id"] = pid }
+            if d.productId == nil {
+                if let p = d.planPlace { m["plan_place"] = p.key }
+                if let s = d.planStore { m["plan_store"] = s }
+                if let c = d.estCost { m["est_cost"] = c; m["est_currency"] = d.estCurrency ?? "EUR" }
+            }
             out.append(m)
         }
         return out
     }
 
     private func save() {
+        if chosenCustomer == nil, newCustomer != nil, itemsJSON().isEmpty {
+            toast("أضف قطعة وحدة على الأقل", error: true)
+            return
+        }
+        if chosenCustomer == nil, let n = newCustomer {
+            saving = true
+            Task { @MainActor in
+                do {
+                    chosenCustomer = try await Store.shared.saveCustomer(name: n.name, phone: n.phone, city: nil, address: nil, notes: nil)
+                    newCustomer = nil
+                    saving = false
+                    save()
+                } catch {
+                    saving = false
+                    toastError(error)
+                }
+            }
+            return
+        }
         guard let c = chosenCustomer else {
             toast("اختر العميل أول", error: true)
             return

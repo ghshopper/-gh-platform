@@ -66,6 +66,8 @@ targets:
         NSPhotoLibraryUsageDescription: لاختيار صور القطع وإيصالات الشراء
         NSPhotoLibraryAddUsageDescription: لحفظ صور الستوري
         NSFaceIDUsageDescription: لقفل التطبيق بالـ Face ID
+        NSMicrophoneUsageDescription: عشان تقول الطلب بصوتك للمساعد
+        NSSpeechRecognitionUsageDescription: لتحويل كلامك لنص يفهمه المساعد
         FirebaseAppDelegateProxyEnabled: true
         LSApplicationQueriesSchemes: [whatsapp, instagram-stories, comgooglemaps, waze]
         CFBundleURLTypes:

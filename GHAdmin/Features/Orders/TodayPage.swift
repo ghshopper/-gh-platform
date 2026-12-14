@@ -283,6 +283,7 @@ struct TodayPage: View {
     private var quickActions: some View {
         HStack(spacing: 0) {
             QuickAction(icon: "plus", label: "طلب جديد", action: { newOrder() })
+            QuickAction(icon: "wand.and.stars", label: "المساعد", color: GH.burgundy, action: { newOrder(assistant: true) })
             QuickAction(icon: "camera.on.rectangle", label: "ستوري", color: GH.pink, action: { pushPage(StoryPickPage()) })
             QuickAction(icon: "bag", label: "المنتجات", color: GH.gold, action: { pushPage(ProductsPage()) })
             QuickAction(icon: "sparkles", label: "طلبات القطع", color: GH.blue, action: { pushPage(RequestsPage()) })
@@ -304,9 +305,9 @@ struct TodayPage: View {
 
     // MARK: actions
 
-    private func newOrder() {
+    private func newOrder(assistant: Bool = false) {
         Task { @MainActor in
-            let id: String? = await Nav.shared.presentForResult { done in OrderFormPage(done: done) }
+            let id: String? = await Nav.shared.presentForResult { done in OrderFormPage(assistant: assistant, done: done) }
             if let id { pushPage(OrderDetailPage(orderId: id)) }
         }
     }

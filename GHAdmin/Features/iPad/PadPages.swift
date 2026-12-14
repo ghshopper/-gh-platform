@@ -183,6 +183,11 @@ struct PadDashboard: View {
                 .padding(.horizontal, 16).frame(height: 40)
                 .background(Capsule().fill(GH.card)).shadow(color: GH.shadowColor, radius: 6, y: 2)
             }
+            Button { Task { await newOrder(assistant: true) } } label: {
+                Label("المساعد", systemImage: "wand.and.stars").font(.gh(14, .semibold)).foregroundStyle(GH.burgundy)
+                    .padding(.horizontal, 16).frame(height: 40)
+                    .background(Capsule().fill(GH.card)).shadow(color: GH.shadowColor, radius: 6, y: 2)
+            }.buttonStyle(.plain)
             Button { Task { await newOrder() } } label: {
                 Label("طلب جديد", systemImage: "plus").font(.gh(14, .semibold)).foregroundStyle(.white)
                     .padding(.horizontal, 18).frame(height: 40)
@@ -331,8 +336,8 @@ struct PadDashboard: View {
         }
     }
 
-    private func newOrder() async {
-        let id: String? = await Nav.shared.presentForResult { done in OrderFormPage(done: done) }
+    private func newOrder(assistant: Bool = false) async {
+        let id: String? = await Nav.shared.presentForResult { done in OrderFormPage(assistant: assistant, done: done) }
         if let id { pushPage(OrderDetailPage(orderId: id)) }
     }
 }
