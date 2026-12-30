@@ -20,7 +20,6 @@ import { walletBalance } from '@/wallet';
 
 const COMPANY_WA = '96877246972';
 const INSTAGRAM = 'https://instagram.com/shopper.gh';
-const CARD = '#350304'; // the brand maroon, same in light and dark
 const CARD_GOLD = '#D6B08C';
 
 function Tile({ icon, label, note, onPress }: { icon: IconName; label: string; note?: string; onPress: () => void }) {
@@ -119,7 +118,7 @@ export default function Account() {
         </Pressable>
         );
       })() : (
-        <View style={{ marginHorizontal: S.gutter, marginTop: 16, padding: 22, backgroundColor: CARD, gap: 10 }}>
+        <View style={{ marginHorizontal: S.gutter, marginTop: 16, padding: 22, backgroundColor: C.card, gap: 10 }}>
           <T latin size={11} spacing={3} color={CARD_GOLD}>GH MEMBER</T>
           <T size={18} w="medium" color={C.pure}>{tr('أهلاً بك في GH Shopper', 'Welcome to GH Shopper')}</T>
           <T size={13} color="rgba(255,255,255,0.75)">{tr('سجّل دخولك عشان تتابع طلباتك، تجمع النقاط، وتحفظ القطع اللي تعجبك.', 'Sign in to follow your orders, earn points and save what you love.')}</T>
@@ -158,7 +157,7 @@ export default function Account() {
 
       {/* Gift card */}
       <Pressable onPress={() => router.push('/gift-card')} accessibilityRole="button" style={{ marginHorizontal: S.gutter, marginTop: 16 }}>
-        <LinearGradient colors={['#4A0709', CARD, '#1E0102']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+        <LinearGradient colors={['#4A0709', '#350304', '#1E0102']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
           style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 18, paddingHorizontal: 18 }}>
           <View style={{ position: 'absolute', top: 6, left: 6, right: 6, bottom: 6, borderWidth: 0.7, borderColor: CARD_GOLD, opacity: 0.4 }} />
           <Icon name="gift" size={26} color={CARD_GOLD} stroke={1.2} />

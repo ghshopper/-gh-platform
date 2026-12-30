@@ -2,7 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router } from 'expo-router';
 import { createContext, Fragment, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Appearance, useColorScheme } from 'react-native';
-import { applyPalette, C } from './theme';
+import { applyPalette } from './theme';
+import { useSeason } from './season';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
 
@@ -25,6 +26,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
   const system = useColorScheme();
   const [mode, setModeState] = useState<ThemeMode | null>(null);
   const backToAccount = useRef(false);
+  const darkNow = useRef(false);
   const systemRef = useRef(system);
   systemRef.current = system;
 
@@ -40,15 +42,17 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
 
   const setMode = useCallback((m: ThemeMode) => {
     const nextDark = m === 'dark' || (m === 'system' && systemRef.current === 'dark');
-    backToAccount.current = nextDark !== C.bg.startsWith('#0');
+    backToAccount.current = nextDark !== darkNow.current;
     Appearance.setColorScheme?.(m === 'system' ? 'unspecified' : m);
     setModeState(m);
     AsyncStorage.setItem(KEY, m).catch(() => undefined);
   }, []);
 
+  const season = useSeason();
   const dark = mode === 'dark' || (mode === 'system' && system === 'dark');
   // Swap before anything below renders with the new colours.
-  applyPalette(dark);
+  applyPalette(dark, season);
+  darkNow.current = dark;
 
   useEffect(() => {
     if (!backToAccount.current) return;
@@ -67,7 +71,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
   if (!value) return null;
   return (
     <Ctx.Provider value={value}>
-      <Fragment key={dark ? 'dark' : 'light'}>{children}</Fragment>
+      <Fragment key={`${dark ? 'dark' : 'light'}-${season ?? 'none'}`}>{children}</Fragment>
     </Ctx.Provider>
   );
 }

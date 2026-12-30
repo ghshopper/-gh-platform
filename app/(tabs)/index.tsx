@@ -14,6 +14,7 @@ import { useLang } from '@/lang';
 import { ProductCard } from '@/product-card';
 import { C, S, gridCardW } from '@/theme';
 import type { Category, HeroSlide, Product, SectionSetting } from '@/types';
+import { useSeason } from '@/season';
 import { GenderSwitch, useGender } from '@/gender';
 import { Btn, IconBtn, Kicker, Photo, SectionTitle, T } from '@/ui';
 import { CategoryArt } from '@/category-art';
@@ -40,8 +41,10 @@ function openSlide(slide: HeroSlide, tr: (a: string, e: string) => string) {
 function Hero({ slides }: { slides: HeroSlide[] }) {
   const { width: W } = useWindowDimensions();
   const { pick, tr } = useLang();
+  const season = useSeason();
   const [index, setIndex] = useState(0);
-  const list: (HeroSlide | null)[] = slides.length ? slides : [null];
+  // In Ramadan the season banner leads, then the dashboard's own slides.
+  const list: (HeroSlide | null | 'ramadan')[] = season === 'ramadan' ? ['ramadan', ...slides] : slides.length ? slides : [null];
   return (
     <View style={{ marginTop: 18 }}>
       <FlatList
@@ -49,16 +52,18 @@ function Hero({ slides }: { slides: HeroSlide[] }) {
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
-        keyExtractor={(s, i) => String(s?.id ?? i)}
+        keyExtractor={(s, i) => (s === 'ramadan' ? 'ramadan' : String(s?.id ?? i))}
         onMomentumScrollEnd={(e) => setIndex(Math.round(e.nativeEvent.contentOffset.x / W))}
-        renderItem={({ item }) => {
-          const title = item ? pick(item, 'title') : '';
-          const sub = item ? pick(item, 'subtitle') : '';
+        renderItem={({ item: raw }) => {
+          const ramadan = raw === 'ramadan';
+          const item = ramadan ? null : raw;
+          const title = ramadan ? tr('رمضان كريم', 'Ramadan Kareem') : item ? pick(item, 'title') : '';
+          const sub = ramadan ? tr('كل عام وأنتم بخير', 'Wishing you a blessed month') : item ? pick(item, 'subtitle') : '';
           const button = item ? pick(item, 'button_text') : '';
           return (
-            <Pressable onPress={() => item && openSlide(item, tr)} style={{ width: W }} accessibilityRole="button">
+            <Pressable onPress={() => (ramadan ? router.push('/products') : item && openSlide(item, tr))} style={{ width: W }} accessibilityRole="button">
               <Image
-                source={item?.full_image_url ? { uri: imageUrl(item.full_image_url) } : require('../../assets/hero.jpg')}
+                source={ramadan ? require('../../assets/hero-ramadan.jpg') : item?.full_image_url ? { uri: imageUrl(item.full_image_url) } : require('../../assets/hero.jpg')}
                 style={{ width: W, height: W >= 600 ? Math.min(Math.max(W * 0.62, 440), 640) : 440 }}
                 contentFit="cover"
                 contentPosition={{ top: '30%' }}

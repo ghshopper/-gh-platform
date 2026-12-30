@@ -75,6 +75,17 @@ const config: ExpoConfig = {
         android: { minSdkVersion: 24 },
       },
     ],
+    // Ramadan icon, switched on by itself between the season dates (src/season.tsx).
+    [
+      'expo-alternate-app-icons',
+      [
+        {
+          name: 'Ramadan',
+          ios: './assets/icon-ramadan.png',
+          android: { foregroundImage: './assets/icon-ramadan.png', backgroundColor: '#223468' },
+        },
+      ],
+    ],
     './plugins/withAmwalPay',
     './plugins/withFirebaseSetup',
   ],

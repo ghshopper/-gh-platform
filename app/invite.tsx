@@ -41,7 +41,7 @@ export default function Invite() {
         ref.loading ? <Loader /> : <T center color={C.muted} style={{ marginTop: 40 }}>{tr('مب متاح الحين', 'Not available right now')}</T>
       ) : (
         <ScrollView contentContainerStyle={{ padding: S.gutter, gap: 20, paddingBottom: 60 }}>
-          <View style={{ backgroundColor: '#350304', padding: 24, gap: 10, alignItems: 'center' }}>
+          <View style={{ backgroundColor: C.card, padding: 24, gap: 10, alignItems: 'center' }}>
             <Icon name="gift" size={34} color="#E8D3A6" stroke={1.2} />
             <T size={20} w="medium" color="#FFFFFF" center>{tr('هدية لك ولصديقك', 'A gift for you and a friend')}</T>
             <T size={13.5} color="#E8D3A6" center>

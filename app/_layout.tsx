@@ -17,6 +17,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppDataProvider } from '@/appdata';
 import { GenderProvider } from '@/gender';
 import { AppearanceProvider, useAppearance } from '@/appearance';
+import { SeasonProvider } from '@/season';
 import { AuthProvider, useAuth } from '@/auth';
 import { CartProvider, useCart } from '@/cart';
 import { setTrackedCart, trackScreen } from '@/track';
@@ -118,9 +119,11 @@ export default function RootLayout() {
               <GenderProvider>
               <WishlistProvider>
                 <CartProvider>
+                  <SeasonProvider>
                   <AppearanceProvider>
                     <Shell />
                   </AppearanceProvider>
+                  </SeasonProvider>
                 </CartProvider>
               </WishlistProvider>
               </GenderProvider>
