@@ -48,13 +48,13 @@ node_modules/expo-router/assets/react-navigation/elements/search-icon.png (7 var
 node_modules/expo-router/assets/sitemap.png (465B)
 node_modules/expo-router/assets/unmatched.png (4.8KB)
 
-› android bundles (1):
-_expo/static/js/android/entry-c1fcf87d067ab86c2c3bfd087e825cb7.hbc (3.5MB)
-
 › ios bundles (1):
-_expo/static/js/ios/entry-d1c0865f0bd178f5d310281469cbbf14.hbc (3.6MB)
+_expo/static/js/ios/entry-23bf3a15cd71bba35459454a7f5cfdf9.hbc (3.6MB)
+
+› android bundles (1):
+_expo/static/js/android/entry-cd09c2c09fbd9242ef0b58aea42b67ef.hbc (3.6MB)
 
 › Files (1):
-metadata.json (8.1KB)
+metadata.json (8.2KB)
 
 Exported: /tmp/dist
